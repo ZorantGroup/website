@@ -213,3 +213,8 @@
   .zh-who-card > p { font-size: 14px; margin-bottom: 14px; }
   .zh-who-card ul { margin-bottom: 16px; }
 }
+
+/* Hide "Built for the way you work" on phones */
+@media (max-width: 640px) {
+  #who-we-help { display: none; }
+}

@@ -162,3 +162,4 @@ body{font-size:16px;line-height:1.65}.eyebrow{font-size:.8125rem;line-height:1.4
 
 /* Render at 110% scale on desktop so 100% browser zoom matches the intended look */
 @media (min-width:1200px){html{zoom:1.1}}
+html.language-switching body{opacity:0;transition:opacity .25s ease}html.language-switching:after{content:"Loading language…";position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#fff;color:#112b3c;font:600 14px Manrope;letter-spacing:.04em}

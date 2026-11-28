@@ -658,7 +658,7 @@ export default function AboutPage() {
           className="pointer-events-none absolute -left-24 -top-24 h-64 w-64 rounded-full border border-dashed border-[#C79B50]/25"
         />
 
-        <div className="relative mx-auto grid max-w-[1480px] items-center gap-6 px-5 py-7 sm:px-6 md:py-8 lg:grid-cols-[1.3fr_0.7fr]">
+        <div className="relative mx-auto max-w-[1480px] px-5 py-7 sm:px-6 md:py-8">
           {/* LEFT: TEXT */}
           <ScrollReveal>
             <nav
@@ -696,52 +696,6 @@ export default function AboutPage() {
             </p>
           </ScrollReveal>
 
-          {/* RIGHT: LOGO IN RINGS */}
-          <ScrollReveal
-            delay={150}
-            direction="right"
-            className="hidden justify-center lg:flex"
-          >
-            <div
-              aria-hidden="true"
-              className="relative h-[170px] w-[170px]"
-            >
-              {/* Outer dashed orbit */}
-              <span className="absolute inset-0 rounded-full border border-dashed border-[#C79B50]/45 animate-[spin_40s_linear_infinite] motion-reduce:animate-none" />
-
-              {/* Middle ring */}
-              <span className="absolute inset-[22px] rounded-full border border-[#C79B50]/25" />
-
-              {/* Inner dashed orbit, reverse */}
-              <span className="absolute inset-[40px] rounded-full border border-dashed border-[#C79B50]/50 animate-[spin_25s_linear_infinite_reverse] motion-reduce:animate-none" />
-
-              {/* Logo coin */}
-              <span className="absolute inset-[52px] rounded-full bg-gradient-to-br from-[#F6D9A6] via-[#C79B50] to-[#7E5A2A] p-[2px] shadow-[0_0_50px_rgba(199,155,80,0.45)]">
-                <span className="flex h-full w-full items-center justify-center rounded-full bg-white">
-                  <img
-                    src="/zorant-logo-exact.png"
-                    alt=""
-                    className="h-10 w-10 object-contain"
-                  />
-                </span>
-              </span>
-
-              {/* Service chips sitting on the outer orbit */}
-              {[
-                { label: "ERP", pos: "left-1/2 top-0 -translate-x-1/2 -translate-y-1/2" },
-                { label: "E-commerce", pos: "right-0 top-1/2 translate-x-1/3 -translate-y-1/2" },
-                { label: "Web", pos: "bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2" },
-                { label: "Hosting", pos: "left-0 top-1/2 -translate-x-1/3 -translate-y-1/2" },
-              ].map((chip) => (
-                <span
-                  key={chip.label}
-                  className={`absolute ${chip.pos} whitespace-nowrap rounded-full border border-[#C79B50]/60 bg-[#0E3041] px-2.5 py-0.5 text-[10px] font-semibold text-[#F3D19A] shadow-md`}
-                >
-                  {chip.label}
-                </span>
-              ))}
-            </div>
-          </ScrollReveal>
         </div>
       </section>
 

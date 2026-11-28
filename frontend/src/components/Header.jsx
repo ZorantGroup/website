@@ -279,14 +279,14 @@ export default function Header() {
               )}
             </div>
 
-            {/* MOBILE GET A QUOTE */}
-            <a
+            {/* MOBILE GET A QUOTE (hidden after login) */}
+            {!user && <a
               href="/get-a-quote"
               onClick={closeMenu}
               className="mt-3 inline-flex cursor-pointer justify-center rounded-md bg-[#C79B50] px-6 py-3 text-sm font-semibold !text-white transition-all duration-300 hover:bg-[#B38842] lg:hidden"
             >
               Get a Quote →
-            </a>
+            </a>}
           </nav>
 
           {/* RIGHT: DESKTOP CTA + MOBILE MENU */}
@@ -304,14 +304,14 @@ export default function Header() {
               </a>
             )}
 
-            {/* DESKTOP GET A QUOTE - FIXED */}
-            <a
+            {/* DESKTOP GET A QUOTE (hidden after login; it's in the account menu) */}
+            {!user && <a
               href="/get-a-quote"
               className="hidden cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-md bg-[#C79B50] px-5 py-2.5 text-sm font-semibold !text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#B38842] hover:shadow-lg lg:inline-flex"
             >
               Get a Quote
               <span aria-hidden="true">→</span>
-            </a>
+            </a>}
 
             {/* MOBILE HAMBURGER */}
             <button

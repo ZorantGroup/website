@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { getMyQuotes, initials, isAdmin, loginUrl } from "../../lib/auth";
+import { getMyQuotes, isAdmin, loginUrl } from "../../lib/auth";
 import useAuth from "../../lib/useAuth";
 import ScrollReveal from "../ScrollReveal";
 import { StatusBadge } from "../admin/AdminUi";
@@ -22,68 +22,36 @@ export default function MyQuotesPage() {
 
   return (
     <div className="bg-[#F8F6F1] text-[#112B3C]">
-      {/* COMPACT BANNER */}
-      <section className="relative overflow-hidden bg-[#0E3041]">
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0B2635] via-[#0E3041] to-[#173D50]" />
-        <div aria-hidden="true" className="pointer-events-none absolute -right-20 top-1/2 h-64 w-64 -translate-y-1/2 opacity-60">
-          <span className="absolute inset-0 rounded-full border border-dashed border-[#C79B50]/45 animate-[spin_40s_linear_infinite] motion-reduce:animate-none" />
-          <span className="absolute inset-10 rounded-full border border-[#C79B50]/25" />
-        </div>
-
-        <div className="relative mx-auto flex max-w-[1480px] flex-col gap-5 px-5 py-7 sm:flex-row sm:items-center sm:justify-between sm:px-6 md:py-8">
-          <div className="flex items-center gap-4">
-            <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#F6D9A6] via-[#C79B50] to-[#7E5A2A] p-[2px]">
-              <span className="flex h-full w-full items-center justify-center rounded-full bg-[#12344A] font-heading text-lg font-bold text-[#F3D19A]">
-                {initials(user.name)}
-              </span>
-            </span>
-            <div>
-              <p className="text-xs font-bold uppercase tracking-[2px] text-[#E6BE80]">My Account</p>
-              <h1 className="mt-0.5 text-2xl font-bold text-white sm:text-3xl">Hello, {user.name.split(" ")[0]}</h1>
-              <p className="text-sm text-slate-300">{user.email}</p>
-            </div>
-          </div>
-
-          <a
-            href="/get-a-quote"
-            className="group inline-flex w-fit items-center gap-3 rounded-full bg-gradient-to-br from-[#E6BE80] via-[#C79B50] to-[#9E7536] py-1.5 pl-5 pr-1.5 text-sm font-semibold text-white shadow-[0_0_0_5px_rgba(199,155,80,0.18)] transition hover:-translate-y-0.5"
-          >
-            New Quote Request
-            <span aria-hidden="true" className="flex h-8 w-8 items-center justify-center rounded-full bg-[#112B3C] text-[#E6BE80] transition-transform group-hover:translate-x-0.5">
-              +
-            </span>
-          </a>
-        </div>
-      </section>
-
       {/* QUOTES */}
-      <section className="px-5 py-8 sm:px-6 md:py-10">
+      <section className="px-5 py-10 sm:px-6 md:py-12">
         <div className="mx-auto max-w-[1480px]">
           <div className="flex items-end justify-between gap-4">
             <div>
-              <span className="text-xs font-bold uppercase tracking-[2px] text-[#B58A45]">Your Requests</span>
+              <span className="text-xs font-bold uppercase tracking-[2px] text-[#B58A45]">Welcome back, {user.name.split(" ")[0]}</span>
               <h2 className="mt-1 text-2xl font-bold">My Quotes</h2>
             </div>
-            <span className="text-sm text-slate-500">
-              {quotes.length} {quotes.length === 1 ? "request" : "requests"}
-            </span>
+            <div className="flex items-center gap-4">
+              <span className="hidden text-sm text-slate-500 sm:inline">
+                {quotes.length} {quotes.length === 1 ? "request" : "requests"}
+              </span>
+              <a href="/get-a-quote" className="inline-flex items-center gap-2 whitespace-nowrap rounded-md bg-[#C79B50] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#B38842]">
+                New Quote Request <span aria-hidden="true">→</span>
+              </a>
+            </div>
           </div>
 
           {quotes.length === 0 ? (
-            <ScrollReveal className="mt-6 flex flex-col items-center rounded-2xl border border-dashed border-[#C79B50]/50 bg-white px-6 py-12 text-center">
-              <span className="relative flex h-16 w-16 items-center justify-center">
-                <span className="absolute -inset-1.5 rounded-full border border-dashed border-[#C79B50]/50" />
-                <span className="flex h-full w-full items-center justify-center rounded-full bg-gradient-to-br from-[#F6D9A6] via-[#C79B50] to-[#7E5A2A] p-[2px]">
-                  <span className="flex h-full w-full items-center justify-center rounded-full bg-[#12344A] text-xl text-[#F3D19A]">✎</span>
-                </span>
+            <ScrollReveal className="mt-6 flex flex-col items-center rounded-xl border border-slate-200 bg-white px-6 py-9 text-center shadow-[0_14px_35px_rgba(16,45,61,0.06)]">
+              <span className="flex h-14 w-14 items-center justify-center rounded-lg bg-[#C79B50]/10 text-[#B67F34]">
+                <svg viewBox="0 0 24 24" className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z" />
+                  <path d="M14 3v5h5M9 13h6M9 17h4" />
+                </svg>
               </span>
               <h3 className="mt-5 text-lg font-bold">No quote requests yet</h3>
               <p className="mt-1 max-w-sm text-sm text-slate-600">
-                Tell us about your project and your request will appear here.
+                Click “New Quote Request” to tell us about your project. It will appear here.
               </p>
-              <a href="/get-a-quote" className="mt-5 rounded-md bg-[#C79B50] px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-[#B38842]">
-                Request a Quote →
-              </a>
             </ScrollReveal>
           ) : (
             <ul className="mt-6 grid gap-4 md:grid-cols-2">
@@ -133,6 +101,28 @@ export default function MyQuotesPage() {
               ))}
             </ul>
           )}
+
+          {/* HOW IT WORKS */}
+          <div className="mt-10">
+            <span className="text-xs font-bold uppercase tracking-[2px] text-[#B58A45]">How it works</span>
+            <ol className="mt-4 grid gap-4 md:grid-cols-3">
+              {[
+                ["Share your requirement", "Fill the quote form with your project details and budget."],
+                ["We review it", "Our team studies your needs and may call you for a quick chat."],
+                ["Get your proposal", "Receive a clear scope, timeline and price. Replies show up here."],
+              ].map(([title, text], i) => (
+                <li key={title} className="flex gap-4 rounded-xl border border-slate-200 bg-white p-5">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#C79B50]/10 font-heading text-sm font-bold text-[#9E7536]">
+                    0{i + 1}
+                  </span>
+                  <div>
+                    <h3 className="font-bold">{title}</h3>
+                    <p className="mt-1 text-sm leading-6 text-slate-600">{text}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
 
           <p className="mt-6 text-center text-xs text-slate-400">
             Demo mode: requests are stored only in this browser.

@@ -78,9 +78,9 @@
 .zh-why-grid p { font-size: 15px; line-height: 1.7; color: var(--muted); margin: 0; }
 
 /* Closing CTA */
-.zh-cta { background: var(--navy); color: #fff; padding: 88px 0; text-align: center; }
-.zh-cta h2 { font: 600 clamp(28px, 3.4vw, 42px)/1.2 Manrope, sans-serif; margin: 0 0 14px; }
-.zh-cta p { font-size: 17px; color: #c3cad4; max-width: 560px; margin: 0 auto 32px; }
+.zh-cta { background: var(--navy); color: #fff; padding: 52px 0; text-align: center; }
+.zh-cta h2 { font: 600 clamp(28px, 3.4vw, 42px)/1.2 Manrope, sans-serif; margin: 0 0 10px; }
+.zh-cta p { font-size: 17px; color: #c3cad4; max-width: 560px; margin: 0 auto 24px; }
 .zh-cta-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
 .zh-outline-light { border-color: #ffffff66; color: #fff; }
 .zh-outline-light:hover { background: #fff; color: var(--navy); }
@@ -111,7 +111,7 @@
 /* Compact mobile layout: less scrolling */
 @media (max-width: 640px) {
   .zh-hero { padding: 32px 0 36px; }
-  .zh-hero-copy h1 { font-size: 30px; }
+  .zh-hero-copy h1 { font-size: 33px; }
   .zh-rule { margin: 16px 0; }
   .zh-hero-copy p { font-size: 16px; margin-bottom: 22px; }
   .zh-featured { display: none; } /* same list appears in the services section */
@@ -162,3 +162,31 @@
   .zh-band-points small { font-size: 13px; }
   .zh-check { width: 30px; height: 30px; }
 }
+
+/* Mobile: centered hero + services as tappable list rows */
+@media (max-width: 640px) {
+  .zh-hero-copy { text-align: center; }
+  .zh-hero-copy p { margin-left: auto; margin-right: auto; }
+  .zh-rule { margin: 18px auto; }
+  .zh-hero-actions { justify-content: center; }
+  .zh-hero-actions .button { width: 100%; max-width: 320px; justify-content: center; padding-block: 15px; font-size: 16px; }
+
+  .zh-service-grid { grid-template-columns: 1fr; gap: 0; background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .zh-service-card { display: grid; grid-template-columns: 44px 1fr 18px; column-gap: 14px; align-items: center; text-align: left; padding: 16px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; }
+  .zh-service-card:last-child { border-bottom: 0; }
+  .zh-service-icon { grid-row: 1 / 3; margin: 0; width: 44px; height: 44px; }
+  .zh-service-card h3 { grid-column: 2; font-size: 16px; margin: 0; }
+  .zh-service-card p { grid-column: 2; margin: 2px 0 0; }
+  .zh-service-card a { grid-column: 3; grid-row: 1 / 3; font-size: 0; }
+  .zh-service-card a::before { content: ""; position: absolute; inset: 0; }
+  .zh-service-card a::after { content: "›"; font-size: 26px; line-height: 1; color: var(--muted); }
+  .zh-service-card a span { display: none; }
+}
+
+/* Mobile: show the hero's "Featured services" box instead of the services section */
+@media (max-width: 640px) {
+  .zh-hero .zh-featured { display: block; margin-top: 32px; }
+  .zh-hero .zh-featured-all { display: none; }
+  #services { display: none; }
+}
+#zh-featured-title { scroll-margin-top: 90px; }

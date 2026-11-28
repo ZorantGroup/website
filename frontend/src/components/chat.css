@@ -43,9 +43,20 @@
 .zc-form button svg { width: 18px; height: 18px; }
 
 @media (max-width: 480px) {
-  .zc-root { right: 16px; bottom: 16px; }
-  .zc-toggle { width: 52px; height: 52px; }
-  .zc-panel { position: fixed; inset: auto 8px 80px 8px; width: auto; height: calc(100dvh - 100px); }
+  .zc-root { right: 14px; bottom: 14px; }
+  .zc-toggle { width: 46px; height: 46px; }
+  .zc-toggle svg { width: 20px; height: 20px; }
+  .zc-panel { position: fixed; inset: auto 10px 70px auto; width: min(330px, calc(100vw - 20px)); height: min(440px, calc(100dvh - 90px)); border-radius: 12px; }
+  .zc-head { padding: 10px 12px; gap: 10px; }
+  .zc-head img { width: 30px; height: 30px; }
+  .zc-head strong { font-size: 14px; }
+  .zc-list { padding: 12px; gap: 8px; }
+  .zc-msg { font-size: 13px; padding: 8px 11px; }
+  .zc-quick { padding: 8px 10px 0; }
+  .zc-quick button, .zc-options button { padding: 5px 10px; font-size: 11.5px; }
+  .zc-form { padding: 8px 10px; }
+  .zc-form input { padding: 8px 14px; font-size: 16px; }
+  .zc-form button { width: 38px; height: 38px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .zc-panel, .zc-typing span { animation: none; }

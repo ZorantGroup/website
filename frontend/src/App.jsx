@@ -24,9 +24,10 @@ import About from "./components/About";
 import AboutPage from "./components/AboutPage";
 import ContactCTA from "./components/ContactCTA";
 import Footer from "./components/Footer";
+import ChatAssistant from "./components/ChatAssistant";
 import Header from "./components/Header";
 import GetQuotePage from "./components/GetQuotePage";
-import Hero from "./components/Hero";
+import Hero, { SuiteBand } from "./components/Hero";
 import HostingServices from "./components/HostingServices";
 import Services from "./components/Services";
 import WorkProcess from "./components/WorkProcess";
@@ -70,6 +71,7 @@ function App() {
         <Hero />
         <About />
         <Services />
+        <SuiteBand />
         <WorkProcess />
         <ContactCTA />
       </>
@@ -81,6 +83,7 @@ function App() {
       <Header />
       <main>{pageContent}</main>
       {!isAuthPage && <Footer />}
+      <ChatAssistant />
     </>
   );
 }

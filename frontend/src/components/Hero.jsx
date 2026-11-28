@@ -1,96 +1,100 @@
-import { useEffect, useState } from "react";
+import { services } from "../data/content";
 import { Arrow } from "./Brand";
+import { ServiceIcon } from "./Services";
+import "./home.css";
 
-const slides = [
-  {
-    image: "/business-technology-team.jpg",
-    position: "70% center",
-    alt: "Developers working on business software in a modern office",
-    label: "Business technology",
-    title: "Practical technology for",
-    accent: "better business.",
-    text: "Software, websites, hosting, and digital services designed to improve everyday operations and support steady growth.",
-  },
-  {
-    image: "/E-Commerce%20Strategy%20Meeting.png",
-    position: "center",
-    alt: "Business team discussing an e-commerce strategy",
-    label: "E-commerce solutions",
-    title: "Build online stores",
-    accent: "around your customers.",
-    text: "Create professional storefronts and manage products, orders, and online sales through a practical digital commerce solution.",
-  },
-  {
-    image: "/web-digital-planning.jpg",
-    position: "65% center",
-    alt: "Designer mapping out website and app wireframes on a planning board",
-    label: "Web and digital services",
-    title: "A clearer path from",
-    accent: "idea to delivery.",
-    text: "We combine practical planning, responsive development, hosting, and digital support with direct communication.",
-  },
-  {
-    image:
-      "https://images.unsplash.com/photo-1636647677481-f134fda3f408?auto=format&fit=crop&fm=jpg&q=82&w=2200",
-    alt: "Digital marketing team working together on laptops",
-    label: "Digital growth",
-    title: "Reach customers with",
-    accent: "a stronger presence.",
-    text: "Web design, digital marketing, and dependable hosting come together to help your business communicate clearly and grow online.",
-  },
-];
+const serviceLink = (title) =>
+  title === "Hosting Services"
+    ? "/hosting-services"
+    : `/get-a-quote?service=${encodeURIComponent(title)}`;
 
 export default function Hero() {
-  const [active, setActive] = useState(0);
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const timer = setInterval(
-      () => setActive((value) => (value + 1) % slides.length),
-      5500,
-    );
-    return () => clearInterval(timer);
-  }, []);
-  const slide = slides[active];
   return (
-    <section className="hero hero-overlay-carousel" id="home">
-      <div className="hero-bg" key={`image-${active}`}>
-        <img
-          src={slide.image}
-          alt={slide.alt}
-          style={{ objectPosition: slide.position || "center" }}
-        />
-      </div>
-      <div className="hero-gradient" />
-      <div
-        className="container hero-overlay-content hero-animate"
-        key={`copy-${active}`}
-      >
-        <span className="eyebrow">{slide.label}</span>
-        <h1>
-          {slide.title} <em>{slide.accent}</em>
-        </h1>
-        <p>{slide.text}</p>
-        <div className="actions">
-          <a className="button button-gold" href="#services">
-            Explore Services <Arrow />
-          </a>
-          <a className="button button-outline" href="#contact">
-            Contact Us
+    <section className="zh-hero" id="home">
+      <div className="container zh-hero-grid">
+        <div className="zh-hero-copy">
+          <h1>
+            Your business,
+            <br />
+            powered by practical technology
+          </h1>
+          <span className="zh-rule" aria-hidden="true" />
+          <p>
+            Software, websites, hosting, and digital services from one team in
+            Kolkata. Built for businesses and schools of every size, delivered
+            with clear communication.
+          </p>
+          <div className="zh-hero-actions">
+            <a className="button button-gold" href="/get-a-quote">
+              Get a free quote <Arrow />
+            </a>
+            <a className="zh-link" href="#services">
+              Explore services <Arrow />
+            </a>
+          </div>
+        </div>
+
+        <div className="zh-featured" aria-labelledby="zh-featured-title">
+          <span className="zh-featured-label" id="zh-featured-title">
+            Featured services
+          </span>
+          <ul>
+            {services.map((s, i) => (
+              <li key={s.title}>
+                <a href={serviceLink(s.title)}>
+                  <span className="zh-featured-icon">
+                    <ServiceIcon index={i} />
+                  </span>
+                  <span>
+                    <strong>{s.title}</strong>
+                    <small>{s.text}</small>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+          <a className="zh-featured-all" href="#services">
+            Explore all services <Arrow />
           </a>
         </div>
       </div>
-      <div className="hero-pagination" aria-label="Hero slides">
-        {slides.map((item, index) => (
-          <button
-            className={index === active ? "active" : ""}
-            onClick={() => setActive(index)}
-            aria-label={`Show slide ${index + 1}`}
-            aria-current={index === active ? "true" : undefined}
-            key={item.title}
-          >
-            0{index + 1}
-          </button>
-        ))}
+    </section>
+  );
+}
+
+export function SuiteBand() {
+  return (
+    <section className="zh-band" aria-labelledby="zh-band-title">
+      <div className="container zh-band-grid">
+        <div>
+          <span className="zh-band-kicker">All-in-one partner</span>
+          <h2 id="zh-band-title">Zorant for Business</h2>
+          <p>
+            Run your operations, online store, school records, website and
+            marketing with one team. One point of contact, one plan, from first
+            conversation to launch and support.
+          </p>
+          <a className="button zh-band-button" href="/get-a-quote">
+            Start your project <Arrow />
+          </a>
+        </div>
+        <ul className="zh-band-points">
+          {[
+            ["All services under one roof", "Software, web, hosting and marketing together."],
+            ["One dedicated contact", "A single person who knows your project."],
+            ["Clear, simple process", "Talk, plan, build, with no surprises."],
+          ].map(([title, text]) => (
+            <li key={title}>
+              <span className="zh-check" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="m5 12 5 5 9-10" /></svg>
+              </span>
+              <span>
+                <strong>{title}</strong>
+                <small>{text}</small>
+              </span>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

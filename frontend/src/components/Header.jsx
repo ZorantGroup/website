@@ -3,11 +3,6 @@ import { useEffect, useRef, useState } from "react";
 import Brand from "./Brand";
 import { initials, isAdmin, loginUrl, signOut } from "../lib/auth";
 import useAuth from "../lib/useAuth";
-import {
-  FaFacebookF,
-  FaInstagram,
-  FaTwitter,
-} from "react-icons/fa";
 
 const services = [
   { name: "ERP Solutions", href: "/#services" },
@@ -16,13 +11,6 @@ const services = [
   { name: "Digital Marketing", href: "/#services" },
   { name: "Web Design & Development", href: "/#services" },
   { name: "Hosting Services", href: "/hosting-services" },
-];
-
-// Replace # with real company social links later
-const socialLinks = [
-  { name: "Facebook", href: "#", Icon: FaFacebookF },
-  { name: "Instagram", href: "#", Icon: FaInstagram },
-  { name: "Twitter", href: "#", Icon: FaTwitter },
 ];
 
 const AUTH_PAGES = ["/login", "/signup"];
@@ -142,49 +130,6 @@ export default function Header() {
 
   return (
     <>
-      {/* TOP CONTACT BAR */}
-      <div className="bg-[#0E3041] text-white">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-5 py-1.5 lg:px-8">
-          <span className="hidden text-xs sm:inline">📍 Kolkata, India</span>
-
-          <div className="flex w-full items-center justify-between gap-x-5 sm:w-auto sm:justify-end">
-            <a
-              href="tel:+919007003794"
-              className="text-xs transition hover:text-[#C79B50]"
-            >
-              +91 9007003794
-            </a>
-
-            <a
-              href="mailto:info@zorantgroup.com"
-              className="hidden text-xs transition hover:text-[#C79B50] md:inline"
-            >
-              info@zorantgroup.com
-            </a>
-
-            {/* SOCIAL MEDIA ICONS */}
-            <div className="flex items-center gap-2 border-white/20 sm:border-l sm:pl-4">
-              {socialLinks.map(({ name, href, Icon }) => (
-                <a
-                  key={name}
-                  href={href}
-                  onClick={(e) => {
-                    if (href === "#") e.preventDefault();
-                  }}
-                  target={href === "#" ? undefined : "_blank"}
-                  rel={href === "#" ? undefined : "noopener noreferrer"}
-                  aria-label={name}
-                  title={name}
-                  className="flex h-6 w-6 cursor-pointer items-center justify-center rounded-full border border-white/20 text-white transition-all duration-300 hover:-translate-y-1 hover:border-[#C79B50] hover:bg-[#C79B50] hover:shadow-md"
-                >
-                  <Icon size={11} />
-                </a>
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
-
       {/* MAIN NAVBAR */}
       <header className="sticky top-0 z-50 border-b border-gray-100 bg-white shadow-md">
         <div className="mx-auto grid h-16 max-w-7xl grid-cols-[1fr_auto] items-center gap-4 px-5 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:px-8">
@@ -202,19 +147,11 @@ export default function Header() {
             }`}
           >
             <a
-              href="/#home"
-              className={linkStyle}
-              onClick={closeMenu}
-            >
-              Home
-            </a>
-
-            <a
               href="/about"
               className={linkStyle}
               onClick={closeMenu}
             >
-              About Us
+              Zorant Manifesto
             </a>
 
             {/* SERVICES DROPDOWN */}

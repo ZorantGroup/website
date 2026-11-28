@@ -128,23 +128,23 @@ export default function Header() {
   };
 
   const linkStyle =
-    "py-3 text-base font-semibold text-[#112b3c] transition-colors hover:text-[#C79B50] lg:py-1.5 lg:text-[15px]";
+    "whitespace-nowrap py-3 text-base font-semibold text-[#112b3c] transition-colors hover:text-[#C79B50] lg:py-1.5 lg:text-[15px]";
 
   return (
     <>
       {/* MAIN NAVBAR */}
       <header className="sticky top-0 z-50 border-b border-gray-100 bg-white shadow-md">
-        <div className="mx-auto grid h-16 max-w-[1480px] grid-cols-[minmax(0,1fr)_auto] items-center gap-2 px-4 sm:gap-4 sm:px-5 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:px-4">
+        <div className="mx-auto flex h-16 max-w-[1480px] items-center justify-between gap-2 px-4 sm:gap-4 sm:px-5 lg:gap-5 lg:px-4">
 
           {/* LEFT: LOGO */}
-          <div className="justify-self-start">
+          <div className="min-w-0 lg:shrink-0">
             <Brand />
           </div>
 
           {/* CENTER: NAVIGATION */}
           <nav
             aria-label="Main navigation"
-            className={`absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] flex-col overflow-y-auto overscroll-contain border-t lg:max-h-none lg:overflow-visible border-gray-100 bg-white px-6 py-4 shadow-lg lg:static lg:col-start-2 lg:flex lg:flex-row lg:items-center lg:gap-9 lg:border-0 lg:p-0 lg:shadow-none ${
+            className={`absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] flex-col overflow-y-auto overscroll-contain border-t lg:max-h-none lg:overflow-visible border-gray-100 bg-white px-6 py-4 shadow-lg lg:static lg:flex lg:min-w-0 lg:flex-1 lg:flex-row lg:justify-center lg:flex-nowrap lg:items-center lg:gap-6 lg:whitespace-nowrap lg:border-0 lg:p-0 lg:shadow-none ${
               menuOpen ? "flex" : "hidden lg:flex"
             }`}
           >
@@ -153,7 +153,7 @@ export default function Header() {
               className={linkStyle}
               onClick={closeMenu}
             >
-              Zorant Manifesto
+              Our Ethos
             </a>
 
             {/* SERVICES DROPDOWN */}
@@ -293,9 +293,9 @@ export default function Header() {
           </nav>
 
           {/* RIGHT: DESKTOP CTA + MOBILE MENU */}
-          <div className="flex items-center justify-end gap-3 lg:col-start-3">
+          <div className="flex shrink-0 items-center justify-end gap-2 xl:gap-3">
 
-            <div className="hidden items-center gap-3 lg:flex">
+            <div className="hidden items-center gap-2 lg:flex xl:gap-3">
               <LanguageToggle />
               <ThemeToggle />
             </div>

@@ -26,7 +26,7 @@ export default function Hero() {
           </p>
           <div className="zh-hero-actions">
             <a className="button button-gold" href="/get-a-quote">
-              Get a free quote <Arrow />
+              Get a quote <Arrow />
             </a>
           </div>
         </div>

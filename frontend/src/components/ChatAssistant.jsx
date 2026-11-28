@@ -48,7 +48,7 @@ function getReply(text) {
   if (has("quote", "how much", "price", "cost", "pricing", "budget", "charge", "rate")) {
     return {
       text: "Pricing depends on your requirements. Share a few details in the quote form and our team will get back to you.",
-      links: [{ label: "Get a free quote", href: "/get-a-quote" }],
+      links: [{ label: "Get a quote", href: "/get-a-quote" }],
       options: ["Our services", "Timeline"],
     };
   }

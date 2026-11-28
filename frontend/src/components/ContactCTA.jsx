@@ -12,7 +12,7 @@ export default function ContactCTA() {
         </p>
         <div className="zh-cta-actions">
           <a className="button button-gold" href="/get-a-quote">
-            Get a free quote <span aria-hidden="true">→</span>
+            Get a quote <span aria-hidden="true">→</span>
           </a>
           <a
             className="zh-outline-button zh-outline-light"

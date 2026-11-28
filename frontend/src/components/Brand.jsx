@@ -11,9 +11,11 @@ export default function Brand() {
       className="flex items-center gap-3"
     >
       <img
-        src="/zorant_logo_transparent.png"
+        src="/zorant-logo-3d-256.png"
         alt="Zorant logo"
-        className="h-10 w-10 shrink-0 object-contain sm:h-11 sm:w-11"
+        width="256"
+        height="256"
+        className="h-11 w-11 shrink-0 object-contain sm:h-12 sm:w-12"
       />
 
       <span className="flex flex-col">

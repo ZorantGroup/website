@@ -52,7 +52,7 @@ The existing React frontend will consume the backend through REST APIs.
 - View quote status and messages
 - Reply to quote conversations
 
-### Administrator
+### Administrator (`ADMIN`)
 
 - View dashboard statistics
 - View and search all clients
@@ -60,7 +60,15 @@ The existing React frontend will consume the backend through REST APIs.
 - Change quote statuses
 - Add internal notes
 - Send replies to clients
-- Manage HRMS records
+- Manage general HRMS records (employees, attendance, leave)
+- Cannot view or edit salary records
+
+### HR administrator (`HR_ADMIN`)
+
+- Everything an administrator can do
+- View, create, and update salary records
+
+Salary data is the most sensitive data in the system, so it is restricted to a separate role instead of every administrator. Roles are stored in `users.role` as `CLIENT`, `ADMIN`, or `HR_ADMIN`.
 
 ## 5. Functional Requirements
 
@@ -78,6 +86,9 @@ The system must:
 - Send a welcome email after successful account registration
 - Optionally require email verification before enabling account features
 - Protect admin endpoints from client access
+- Let users reset a forgotten password through a single-use, time-limited emailed link
+- Respond to a reset request the same way whether or not the email exists
+- Take the same time to reject a login whether the email is unknown or the password is wrong (verify against a dummy hash when the user does not exist), so attackers cannot detect which emails have accounts
 
 ### 5.2 Quote Requests
 
@@ -168,7 +179,7 @@ The first HRMS version should support:
 - Leave requests and approval status
 - Salary records
 
-HRMS endpoints must be administrator-only. Salary information must receive stricter authorization than general employee information.
+HRMS endpoints must be administrator-only. Salary endpoints require the `HR_ADMIN` role; a regular `ADMIN` receives `403 Forbidden`. HRMS is built after the quote and contact features (see Section 12).
 
 ## 6. Database Design
 
@@ -320,6 +331,8 @@ POST /api/auth/login
 POST /api/auth/refresh
 POST /api/auth/logout
 GET  /api/auth/me
+POST /api/auth/forgot-password
+POST /api/auth/reset-password
 ```
 
 ### Public
@@ -368,28 +381,41 @@ PATCH /api/admin/attendance/{id}
 GET   /api/admin/leave-requests
 PATCH /api/admin/leave-requests/{id}
 
-GET   /api/admin/salaries
-POST  /api/admin/salaries
-PATCH /api/admin/salaries/{id}
+GET   /api/admin/salaries          (HR_ADMIN only)
+POST  /api/admin/salaries          (HR_ADMIN only)
+PATCH /api/admin/salaries/{id}     (HR_ADMIN only)
 ```
 
 ## 8. Standard API Response Format
 
-Successful responses should return resource data directly or use a predictable envelope:
+**Decision:** successful responses return the resource directly, with no `success`/`data` wrapper. This matches FastAPI's default behaviour and the authentication endpoints already built, so the frontend has one shape to handle.
 
 ```json
 {
-  "success": true,
-  "data": {},
-  "message": "Request completed successfully"
+  "id": 12,
+  "name": "Asha Sen",
+  "email": "asha@example.com",
+  "role": "CLIENT"
 }
 ```
 
-Validation and authorization errors should use appropriate HTTP status codes and a consistent error shape:
+List endpoints return a paginated object:
 
 ```json
 {
-  "success": false,
+  "items": [],
+  "total": 0,
+  "page": 1,
+  "page_size": 20
+}
+```
+
+All list endpoints (quotes, clients, contact submissions, employees, attendance, leave requests, salaries) accept `page` and `page_size` query parameters. `page_size` defaults to 20 and is capped at 100.
+
+Errors use the appropriate HTTP status code and one consistent shape. A global exception handler converts FastAPI's validation and HTTP errors into it:
+
+```json
+{
   "error": {
     "code": "VALIDATION_ERROR",
     "message": "Invalid request data",
@@ -401,13 +427,15 @@ Validation and authorization errors should use appropriate HTTP status codes and
 ## 9. Security Requirements
 
 - Store secrets only in environment variables
+- Refuse to start when `APP_ENV=production` and `SECRET_KEY` is missing, shorter than 32 characters, or still a placeholder value; never fall back to a built-in default secret in production
 - Never store plaintext passwords
 - Use parameterized ORM queries
 - Validate and sanitize request data
 - Enable CORS only for approved frontend origins
 - Use secure, HTTP-only cookies for refresh tokens where possible
 - Apply role-based authorization to every protected route
-- Rate-limit login, contact, and public quote endpoints
+- Rate-limit login, registration, password reset, contact, and public quote endpoints as soon as each endpoint is built, not at the end of the project
+- Make failed logins indistinguishable for unknown emails and wrong passwords (same message and similar response time)
 - Do not expose internal notes or salary data to clients
 - Log security-relevant events without logging passwords or tokens
 - Use HTTPS in production
@@ -419,7 +447,7 @@ The backend should use a `.env` file locally and environment variables in produc
 
 ```env
 APP_ENV=development
-APP_SECRET_KEY=change-this-value
+SECRET_KEY=change-this-value
 DATABASE_URL=mysql+pymysql://user:password@localhost:3306/zorant
 FRONTEND_URL=http://localhost:5173
 ACCESS_TOKEN_EXPIRE_MINUTES=30
@@ -427,6 +455,10 @@ REFRESH_TOKEN_EXPIRE_DAYS=7
 ```
 
 The real `.env` file must not be committed to Git. A `.env.example` file should be committed instead.
+
+The variable name is `SECRET_KEY`, matching `app/config.py` and `.env.example`.
+
+**Databases:** local development may use SQLite (`sqlite:///./zorant.db`) for convenience, but production uses MySQL 8. Every Alembic migration must be tested against MySQL before release, because column types such as enums, string lengths, and datetimes behave differently between the two.
 
 ## 11. Project Structure
 
@@ -451,41 +483,51 @@ backend/
 
 ## 12. Implementation Phases
 
+Order: the public website needs quotes and contact first, so those come before HRMS. HRMS holds the most sensitive data and is internal, so it is built last. Tests and rate limiting are added inside each phase, not saved for the end.
+
 ### Phase 1: Backend foundation
 
 - Create FastAPI application
 - Add configuration and environment loading
-- Connect MySQL through SQLAlchemy
+- Connect MySQL through SQLAlchemy (SQLite allowed for local development)
 - Add health-check endpoint
 - Configure CORS
 - Set up Alembic migrations
+- Add the global error handler for the standard error shape (Section 8)
+- Set up the `tests/` folder with Pytest and an isolated test database
 
 ### Phase 2: Authentication
 
-- Create users table and model
+- Create users table and model with `CLIENT`, `ADMIN`, and `HR_ADMIN` roles
 - Add registration and login
 - Add password hashing
 - Add JWT access and refresh tokens
 - Add role dependencies
+- Refuse to start in production without a strong `SECRET_KEY`
+- Make login timing the same for unknown emails and wrong passwords
+- Rate-limit login and registration
+- Tests for every item above
 - Connect frontend login and signup pages
 
 ### Phase 3: Quotes
 
 - Create quote, message, and activity models
-- Add public quote submission
+- Add public quote submission (rate-limited)
 - Add client quote history
-- Add admin quote list and detail APIs
+- Add admin quote list and detail APIs with pagination
 - Add status transitions and activity history
+- Tests for quote isolation and internal-note privacy
 - Replace frontend localStorage quote logic
 
-### Phase 4: Contact and dashboard
+### Phase 4: Contact, email, and dashboard
 
-- Add contact submission API
-- Add admin contact management
+- Add contact submission API (rate-limited)
+- Add admin contact management with pagination
 - Add dashboard aggregation queries
 - Add transactional email service integration
 - Send welcome email after successful signup
 - Send quote and admin notification emails
+- Add forgot-password and reset-password (needs the email service)
 - Add email delivery logging and failure handling
 
 ### Phase 5: HRMS
@@ -493,17 +535,18 @@ backend/
 - Add employee management
 - Add attendance
 - Add leave requests and approvals
-- Add salary records with restricted access
+- Add salary records restricted to `HR_ADMIN`
+- Tests proving a regular `ADMIN` cannot read or change salaries
 - Connect admin HRMS pages
 
 ### Phase 6: Production readiness
 
-- Add automated tests
-- Add rate limiting
+- Test every migration against MySQL 8
 - Add structured logging
 - Add database backup strategy
 - Add deployment configuration
 - Review security and permissions
+- Confirm test coverage of all critical workflows
 
 ## 13. Testing Requirements
 
@@ -511,6 +554,11 @@ The backend must include tests for:
 
 - User registration and duplicate email handling
 - Successful and failed login
+- Same error and similar timing for unknown email and wrong password
+- Startup refusal in production without a strong secret key
+- Password reset (valid, expired, and reused links)
+- Rate limiting on public endpoints
+- Pagination limits on list endpoints
 - Password hashing
 - Client/admin authorization
 - Public quote creation
@@ -519,7 +567,7 @@ The backend must include tests for:
 - Internal note privacy
 - Contact form validation
 - HRMS access restrictions
-- Salary data protection
+- Salary data protection (`ADMIN` gets 403, `HR_ADMIN` allowed)
 
 ## 14. Frontend Integration Plan
 
@@ -546,6 +594,9 @@ The first production-ready backend milestone is complete when:
 
 - The API connects reliably to MySQL
 - Users can register and log in securely
+- Users can reset a forgotten password
+- Public endpoints are rate-limited
+- The app refuses to start in production without a strong secret key
 - Clients can submit and view quotes
 - Administrators can manage quote statuses and messages
 - Contact submissions are stored
@@ -557,4 +608,12 @@ The first production-ready backend milestone is complete when:
 
 ## 16. Immediate Next Step
 
-Create the FastAPI foundation, MySQL connection, environment configuration, health check, and initial Alembic migration. Authentication should be implemented immediately after that foundation is verified.
+The foundation, users table, registration, login, and `/api/auth/me` already exist. Finish Phase 2 before starting quotes:
+
+1. Make the app refuse to start in production without a strong `SECRET_KEY` (`app/config.py`)
+2. Equalise login timing for unknown emails (`app/routers/auth.py`)
+3. Add the `HR_ADMIN` role to `UserRole` with a migration
+4. Add the global error handler and decide pagination helpers
+5. Add rate limiting to login and registration
+6. Create `tests/` and cover registration, login, and role checks
+7. Add refresh tokens and logout, then connect the frontend login and signup pages

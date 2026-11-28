@@ -29,29 +29,37 @@ function getReply(text) {
     return {
       text: "We offer website hosting and domain services for businesses. You can see the plans on our hosting page.",
       links: [{ label: "View hosting plans", href: "/hosting-services" }],
+      options: ["Pricing", "Contact details"],
     };
   }
   if (service) {
     return {
       text: `${service.title}: ${service.text} Would you like a quote for it?`,
       links: [{ label: `Get a quote for ${service.title}`, href: quoteLink(service.title) }],
+      options: ["Pricing", "Timeline", "Other services"],
     };
   }
   if (has("service", "offer", "what do you", "provide")) {
     return {
-      text: "Here's what we do:\n" + services.map((s) => `• ${s.title}`).join("\n") + "\n\nAsk about any of them for details.",
+      text: "Here's what we do. Tap one to learn more:",
+      options: services.map((s) => s.title),
     };
   }
   if (has("quote", "how much", "price", "cost", "pricing", "budget", "charge", "rate")) {
     return {
       text: "Pricing depends on your requirements. Share a few details in the quote form and our team will get back to you.",
       links: [{ label: "Get a free quote", href: "/get-a-quote" }],
+      options: ["Our services", "Timeline"],
     };
   }
   if (has("contact", "phone", "call", "email", "mail", "address", "where", "location", "office", "reach")) {
     return {
-      text: `You can reach us at:\n📞 ${CONTACT.phone}\n✉️ ${CONTACT.email}\n📍 ${CONTACT.address}`,
-      links: [{ label: "Email us", href: `mailto:${CONTACT.email}` }],
+      text: "You can reach us here. Tap to call, email, or open the map:",
+      links: [
+        { label: `📞 ${CONTACT.phone}`, href: `tel:${CONTACT.phone.replace(/\s/g, "")}` },
+        { label: `✉️ ${CONTACT.email}`, href: `mailto:${CONTACT.email}` },
+        { label: `📍 ${CONTACT.address}`, href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(CONTACT.address)}`, external: true },
+      ],
     };
   }
   if (has("time", "how long", "deadline", "deliver", "timeline")) {
@@ -76,7 +84,7 @@ function getReply(text) {
     };
   }
   if (/\b(hi|hello|hey|namaste)\b/.test(q)) {
-    return { text: "Hello! How can I help you today?" };
+    return { text: "Hello! How can I help you today?", options: ["Our services", "Get a quote", "Contact details"] };
   }
   if (has("thank")) return { text: "You're welcome! Anything else I can help with?" };
   return {
@@ -91,6 +99,7 @@ function getReply(text) {
 const welcome = {
   from: "bot",
   text: "Hi! I'm the Zorant assistant. Ask me about our services, pricing, hosting, or how to reach us.",
+  options: ["Our services", "Get a quote", "Hosting plans", "Contact details"],
 };
 
 export default function ChatAssistant() {
@@ -144,7 +153,14 @@ export default function ChatAssistant() {
                 {m.links && (
                   <div className="zc-links">
                     {m.links.map((l) => (
-                      <a key={l.href} href={l.href}>{l.label} →</a>
+                      <a key={l.href} href={l.href} {...(l.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{l.label} →</a>
+                    ))}
+                  </div>
+                )}
+                {m.options && i === messages.length - 1 && (
+                  <div className="zc-options">
+                    {m.options.map((o) => (
+                      <button type="button" key={o} onClick={() => send(o)}>{o}</button>
                     ))}
                   </div>
                 )}

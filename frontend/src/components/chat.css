@@ -30,7 +30,7 @@
 .zc-typing span:nth-child(3) { animation-delay: .3s; }
 @keyframes zc-blink { 50% { opacity: .25; } }
 
-.zc-quick { display: flex; gap: 6px; padding: 10px 12px 0; overflow-x: auto; background: #fff; scrollbar-width: none; }
+.zc-quick { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 12px 0; background: #fff; scrollbar-width: none; }
 .zc-quick::-webkit-scrollbar { display: none; }
 .zc-quick button { flex: none; border: 1px solid #c6984f80; background: #fff; color: #8a6a35; border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 600; cursor: pointer; }
 .zc-quick button:hover { background: #c6984f1a; }
@@ -50,3 +50,6 @@
 @media (prefers-reduced-motion: reduce) {
   .zc-panel, .zc-typing span { animation: none; }
 }
+.zc-options { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.zc-options button { border: 1px solid #c6984f80; background: #fff; color: #8a6a35; border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 600; cursor: pointer; text-align: left; }
+.zc-options button:hover { background: #c6984f1a; }

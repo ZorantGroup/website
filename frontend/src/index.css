@@ -40,7 +40,7 @@ body{font-size:16px;line-height:1.65}.eyebrow{font-size:.8125rem;line-height:1.4
 
 
 /* Typography system: Manrope headings, Inter body */
-.font-brand{font-family:"MuseoModerno","Manrope",sans-serif}
+.font-brand{font-family:"Manrope","Inter",sans-serif;font-weight:800;letter-spacing:-0.02em}
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-heading: "Manrope", "Inter", ui-sans-serif, system-ui, sans-serif;

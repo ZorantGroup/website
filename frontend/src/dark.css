@@ -1,0 +1,85 @@
+/*
+  Dark mode. Applied when <html> has the "dark" class (see ThemeToggle.jsx).
+  In dark mode --navy becomes the light text colour, so every heading that
+  uses it flips automatically; places that use navy as a BACKGROUND are
+  given an explicit dark surface below.
+*/
+html.dark {
+  color-scheme: dark;
+  --navy: #eef2f6;
+  --cream: #0e1621;
+  --muted: #a3adba;
+  --line: #263243;
+  --surface: #141e2b;
+  --deep: #0a111b;
+  color: #dde3ea;
+  background: var(--deep);
+}
+html.dark body { background: var(--deep); }
+
+/* Homepage & chat surfaces that were hard-coded white */
+html.dark :is(.zh-hero, .zh-about, .zh-why, .zh-who) { background: var(--deep); }
+html.dark :is(.zh-featured, .zh-featured-label, .zh-service-card, .zh-band-points, .zh-service-grid) { background: var(--surface); }
+html.dark .zh-service-icon { background: #1d2a3b; }
+html.dark .zh-cta { background: #101a27; }
+html.dark :is(.zh-band-button:hover, .zh-outline-button:hover) { background: var(--navy); color: var(--deep); }
+html.dark .zh-outline-light:hover { color: #101a27; }
+
+html.dark :is(.zc-panel, .zc-bot, .zc-quick, .zc-form, .zc-quick button, .zc-options button) { background: var(--surface); }
+html.dark .zc-head { background: #101a27; }
+html.dark .zc-user { background: #c6984f; color: #fff; }
+html.dark .zc-form input { background: var(--deep); color: var(--navy); }
+html.dark .zc-form button { background: #c6984f; }
+
+/* Tailwind utility colours used across the pages */
+html.dark .bg-white { background-color: var(--surface); }
+html.dark :is(.bg-\[\#F8F6F1\], .bg-\[\#F7F8F9\], .bg-\[\#f7f8f9\], .bg-slate-50) { background-color: var(--deep); }
+html.dark :is(.bg-\[\#FBF8F2\], .bg-\[\#F8F5EF\], .bg-\[\#FAF8F4\], .bg-\[\#faf8f4\], .bg-slate-100) { background-color: #1a2533; }
+html.dark :is(.text-\[\#112B3C\], .text-\[\#112b3c\]) { color: var(--navy); }
+html.dark .text-slate-700 { color: #cfd6de; }
+html.dark .text-slate-600 { color: #b6c0cb; }
+html.dark .text-slate-500 { color: #a3adba; }
+html.dark .text-slate-400 { color: #8592a3; }
+html.dark :is(.border-slate-100, .border-slate-200, .border-slate-300, .border-gray-100, .border-gray-200) { border-color: var(--line); }
+html.dark :is(.hover\:bg-\[\#F8F5EF\]:hover, .hover\:bg-slate-50:hover, .hover\:bg-slate-100:hover) { background-color: #1d2a3b; }
+
+/* Form fields */
+html.dark :is(input, select, textarea) { background-color: var(--deep); color: var(--navy); border-color: var(--line); }
+html.dark :is(input, textarea)::placeholder { color: #6f7c8d; }
+
+/* Logo artwork has dark strokes: give it a soft light backing */
+html.dark img[src*="zorant-logo"] { background: #f4f1ea; border-radius: 50%; }
+
+/* --- Fixes after review --- */
+/* More separation between alternating sections */
+html.dark { --cream: #111b28; }
+
+/* Other light backgrounds used on forms, chips and panels */
+html.dark :is(.bg-\[\#FAFAF8\], .bg-\[\#FAF6EE\], .bg-\[\#f8f5ef\], .bg-white\/90, .bg-slate-50\/70) { background-color: #18222f; }
+html.dark .bg-slate-200 { background-color: #263243; }
+html.dark .from-\[\#F7F8F9\] { --tw-gradient-from: #0a111b; }
+html.dark :is(.border-\[\#E8DCC8\], .border-\[\#e8dcc8\], .border-slate-200\/70) { border-color: #3a3426; }
+html.dark :is(.ring-slate-200) { --tw-ring-color: var(--line); }
+html.dark :is(.divide-slate-100) > :not(:last-child) { border-color: var(--line); }
+html.dark :is(.text-\[\#7F633C\], .text-\[\#7f633c\], .text-\[\#6B5432\]) { color: #d8b878; }
+
+/* Gold "Zorant for Business" band keeps dark text and a dark button */
+html.dark .zh-band { color: #101b2b; }
+html.dark .zh-band h2, html.dark .zh-band p { color: #101b2b; }
+html.dark .zh-band-button { background: #101b2b; color: #fff; }
+html.dark .zh-band-button:hover { background: #fff; color: #101b2b; }
+html.dark .zh-band-points strong { color: var(--navy); }
+
+/* --- Second review --- */
+/* Any light cream background (incl. ones with /opacity like bg-[#FAF6EE]/60) */
+html.dark :is([class^="bg-[#F"], [class*=" bg-[#F"]) { background-color: #18222f; }
+html.dark :is([class^="bg-[#F"], [class*=" bg-[#F"])[class*="border-dashed"] { background-color: #141c27; }
+/* Card / panel edges that used translucent light borders */
+html.dark :is(.border-slate-200\/70, [class*="border-slate-200/"]) { border-color: var(--line); }
+html.dark .auth-screen > div:first-of-type { box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45); }
+/* Header sits slightly above the page */
+html.dark header { background-color: #0f1823; border-color: var(--line); }
+
+/* "Who we help" cards */
+html.dark .zh-who-card { background: var(--surface); }
+html.dark .zh-who-label { color: #d8b878; }

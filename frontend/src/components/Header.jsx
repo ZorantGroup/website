@@ -2,6 +2,8 @@
 import { useEffect, useRef, useState } from "react";
 import Brand from "./Brand";
 import { initials, isAdmin, loginUrl, signOut } from "../lib/auth";
+import ThemeToggle from "./ThemeToggle";
+import LanguageToggle from "./LanguageToggle";
 import useAuth from "../lib/useAuth";
 
 const services = [
@@ -132,7 +134,7 @@ export default function Header() {
     <>
       {/* MAIN NAVBAR */}
       <header className="sticky top-0 z-50 border-b border-gray-100 bg-white shadow-md">
-        <div className="mx-auto grid h-16 max-w-[1480px] grid-cols-[1fr_auto] items-center gap-4 px-5 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:px-4">
+        <div className="mx-auto grid h-16 max-w-[1480px] grid-cols-[minmax(0,1fr)_auto] items-center gap-2 px-4 sm:gap-4 sm:px-5 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:px-4">
 
           {/* LEFT: LOGO */}
           <div className="justify-self-start">
@@ -221,6 +223,15 @@ export default function Header() {
               Contact
             </a>
 
+            {/* MOBILE: language + theme switches */}
+            <div className="mt-2 flex items-center justify-between border-t border-gray-100 pt-3 lg:hidden">
+              <span className="text-sm font-semibold text-slate-500">Language & theme</span>
+              <div className="flex items-center gap-2">
+                <LanguageToggle />
+                <ThemeToggle />
+              </div>
+            </div>
+
             {/* MOBILE ACCOUNT */}
             <div className="mt-2 border-t border-gray-100 pt-3 lg:hidden">
               {user ? (
@@ -279,39 +290,35 @@ export default function Header() {
               )}
             </div>
 
-            {/* MOBILE GET A QUOTE (hidden after login) */}
-            {!user && <a
-              href="/get-a-quote"
-              onClick={closeMenu}
-              className="mt-3 inline-flex cursor-pointer justify-center rounded-md bg-[#C79B50] px-6 py-3 text-sm font-semibold !text-white transition-all duration-300 hover:bg-[#B38842] lg:hidden"
-            >
-              Get a Quote →
-            </a>}
           </nav>
 
           {/* RIGHT: DESKTOP CTA + MOBILE MENU */}
           <div className="flex items-center justify-end gap-3 lg:col-start-3">
 
+            <div className="hidden items-center gap-3 lg:flex">
+              <LanguageToggle />
+              <ThemeToggle />
+            </div>
+
             {/* DESKTOP ACCOUNT */}
             {user ? (
               <AccountMenu user={user} />
             ) : (
-              <a
-                href={loginHref()}
-                className="hidden whitespace-nowrap px-2 text-[15px] font-semibold text-[#112b3c] transition-colors hover:text-[#C79B50] lg:inline"
-              >
-                Log in
-              </a>
+              <div className="hidden items-center gap-2 lg:flex">
+                <a
+                  href={loginHref()}
+                  className="whitespace-nowrap rounded-md border border-slate-200 px-5 py-2.5 text-sm font-semibold text-[#112b3c] transition-colors hover:border-[#C79B50] hover:text-[#C79B50]"
+                >
+                  Log in
+                </a>
+                <a
+                  href="/signup"
+                  className="whitespace-nowrap rounded-md bg-[#C79B50] px-5 py-2.5 text-sm font-semibold !text-white transition-colors hover:bg-[#B38842]"
+                >
+                  Sign up
+                </a>
+              </div>
             )}
-
-            {/* DESKTOP GET A QUOTE (hidden after login; it's in the account menu) */}
-            {!user && <a
-              href="/get-a-quote"
-              className="hidden cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-md bg-[#C79B50] px-5 py-2.5 text-sm font-semibold !text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#B38842] hover:shadow-lg lg:inline-flex"
-            >
-              Get a Quote
-              <span aria-hidden="true">→</span>
-            </a>}
 
             {/* MOBILE HAMBURGER */}
             <button

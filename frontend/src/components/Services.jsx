@@ -1,4 +1,3 @@
-import { services } from "../data/content";
 import ScrollReveal from "./ScrollReveal";
 import "./home.css";
 
@@ -15,16 +14,73 @@ export function ServiceIcon({ index }) {
   return <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">{iconPaths[index]}</svg>;
 }
 
-const tags = ["Operations", "Commerce", "Education", "Marketing", "Web", "Infrastructure"];
+/* Icons for each audience */
+const audienceIcons = {
+  school: <><path d="m3 10 9-5 9 5-9 5-9-5Z"/><path d="M7 12.2V17c3 2.3 7 2.3 10 0v-4.8M21 10v6"/></>,
+  store: <><path d="M4 9h16l-1-4H5L4 9Z"/><path d="M5 9v10h14V9M9 19v-5h6v5"/></>,
+  business: <><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></>,
+  startup: <><path d="M5 19c1-4 3-6 7-7 1-4 4-7 8-8-1 4-4 7-8 8"/><path d="M9 15l-4 4M12 12l-3-3"/></>,
+};
+
+const audiences = [
+  {
+    key: "school",
+    title: "Schools & Colleges",
+    problem: "Fees, attendance and parent updates in one place, without registers and spreadsheets.",
+    setup: ["School Management System", "School website", "Hosting"],
+    service: "School Management Systems",
+  },
+  {
+    key: "store",
+    title: "Shops & Online Stores",
+    problem: "Sell online and keep your stock, orders and billing in sync.",
+    setup: ["E-commerce store", "Inventory & billing", "Digital marketing"],
+    service: "E-commerce Solutions",
+  },
+  {
+    key: "business",
+    title: "Growing Businesses",
+    problem: "Move daily work out of spreadsheets into one system your whole team uses.",
+    setup: ["ERP system", "Business website", "Hosting & support"],
+    service: "ERP Solutions",
+  },
+  {
+    key: "startup",
+    title: "Startups & New Brands",
+    problem: "Get a professional presence online quickly and start reaching customers.",
+    setup: ["Website", "Domain & hosting", "Social & search marketing"],
+    service: "Web Design & Development",
+  },
+];
 
 export default function Services() {
-  return <section className="zh-services" id="services" aria-labelledby="services-title"><div className="container">
-    <ScrollReveal className="zh-section-head"><h2 id="services-title">Everything your business needs, in one place</h2><p>Focused solutions for businesses, schools, and growing organisations.</p></ScrollReveal>
-    <div className="zh-service-grid">{services.map((service,index) => { const isHosting = service.title === "Hosting Services"; return <ScrollReveal as="article" className="zh-service-card" delay={(index%3)*100} key={service.title}>
-      <span className="zh-tag">{tags[index]}</span>
-      <div className="zh-service-icon"><ServiceIcon index={index}/></div>
-      <h3>{service.title}</h3><p>{service.text}</p>
-      <a href={isHosting ? "/hosting-services" : `/get-a-quote?service=${encodeURIComponent(service.title)}`}>{isHosting ? "View plans" : "Get a quote"} <span aria-hidden="true">→</span></a>
-    </ScrollReveal>})}</div>
-  </div></section>;
+  return (
+    <section className="zh-services" id="who-we-help" aria-labelledby="who-title">
+      <div className="container">
+        <ScrollReveal className="zh-section-head">
+          <h2 id="who-title">Built for the way you work</h2>
+          <p>Pick what sounds like you. We put the right pieces together, so you don't have to.</p>
+        </ScrollReveal>
+
+        <div className="zh-who-help-grid">
+          {audiences.map((a, index) => (
+            <ScrollReveal as="article" className="zh-who-card" delay={(index % 4) * 80} key={a.key}>
+              <div className="zh-who-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">{audienceIcons[a.key]}</svg>
+              </div>
+              <h3>{a.title}</h3>
+              <p>{a.problem}</p>
+              <span className="zh-who-label">What we set up</span>
+              <ul>
+                {a.setup.map((item) => <li key={item}>{item}</li>)}
+              </ul>
+              <a href={`/get-a-quote?service=${encodeURIComponent(a.service)}`}>
+                Talk to us <span aria-hidden="true">→</span>
+              </a>
+            </ScrollReveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
 }

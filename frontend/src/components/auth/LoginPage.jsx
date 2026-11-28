@@ -75,7 +75,7 @@ export default function LoginPage() {
     >
       {fromQuote && <QuoteNotice />}
 
-      <form onSubmit={handleSubmit} noValidate className="space-y-4">
+      <form onSubmit={handleSubmit} noValidate className="space-y-3">
         <FormError>{formError}</FormError>
 
         <TextField
@@ -123,26 +123,21 @@ export default function LoginPage() {
       </form>
 
       {/* DEMO ACCOUNT */}
-      <div className="mt-5 divide-y divide-dashed divide-[#C79B50]/40 rounded-lg border border-dashed border-[#C79B50]/60 bg-[#FAF6EE]/60 px-4">
+      <div className="mt-3 flex flex-wrap items-center gap-2 rounded-lg border border-dashed border-[#C79B50]/60 bg-[#FAF6EE]/60 px-3 py-2">
+        <span className="text-xs font-bold uppercase tracking-[1.5px] text-[#B58A45]">Try a demo:</span>
         {[
-          ["Demo account", DEMO_ACCOUNT, "Use demo account"],
-          ["Demo admin", DEMO_ADMIN, "Use demo admin"],
-        ].map(([label, account, button]) => (
-          <div key={account.email} className="flex flex-wrap items-center justify-between gap-3 py-3">
-            <div className="text-xs leading-5 text-slate-600">
-              <p className="font-bold uppercase tracking-[1.5px] text-[#B58A45]">{label}</p>
-              <p>
-                <span className="font-semibold text-[#112B3C]">{account.email}</span> · {account.password}
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={() => fillDemo(account)}
-              className="rounded-full border-2 border-[#C79B50] px-4 py-1.5 text-xs font-bold text-[#112B3C] transition hover:bg-[#C79B50] hover:text-white"
-            >
-              {button}
-            </button>
-          </div>
+          ["Client", DEMO_ACCOUNT],
+          ["Admin", DEMO_ADMIN],
+        ].map(([label, account]) => (
+          <button
+            key={account.email}
+            type="button"
+            onClick={() => fillDemo(account)}
+            title={`${account.email} · ${account.password}`}
+            className="rounded-full border border-[#C79B50] px-3 py-1 text-xs font-bold text-[#112B3C] transition hover:bg-[#C79B50] hover:text-white"
+          >
+            {label}
+          </button>
         ))}
       </div>
     </AuthLayout>

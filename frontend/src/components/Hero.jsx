@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import { services } from "../data/content";
 import { Arrow } from "./Brand";
 import { ServiceIcon } from "./Services";
@@ -10,17 +9,6 @@ const serviceLink = (title) =>
     : `/get-a-quote?service=${encodeURIComponent(title)}`;
 
 export default function Hero() {
-  // On phones the services section is hidden, so "/#services" links
-  // scroll to the Featured services box instead.
-  useEffect(() => {
-    const go = () => {
-      if (window.location.hash !== "#services" || !window.matchMedia("(max-width: 640px)").matches) return;
-      setTimeout(() => document.getElementById("zh-featured-title")?.scrollIntoView({ block: "start" }), 50);
-    };
-    go();
-    window.addEventListener("hashchange", go);
-    return () => window.removeEventListener("hashchange", go);
-  }, []);
 
   return (
     <section className="zh-hero" id="home">
@@ -44,7 +32,7 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="zh-featured" aria-labelledby="zh-featured-title">
+        <div className="zh-featured" id="services" aria-labelledby="zh-featured-title">
           <span className="zh-featured-label" id="zh-featured-title">
             Featured services
           </span>
@@ -63,8 +51,8 @@ export default function Hero() {
               </li>
             ))}
           </ul>
-          <a className="zh-featured-all" href="#services">
-            Explore all services <Arrow />
+          <a className="zh-featured-all" href="#who-we-help">
+            See who we help <Arrow />
           </a>
         </div>
       </div>

@@ -1,7 +1,7 @@
 import { useState } from "react";
 
 const inputClass = (hasError) =>
-  `mt-1.5 h-12 w-full rounded-md border bg-white px-4 text-base font-normal text-[#112B3C] outline-none transition placeholder:text-slate-400 focus:ring-2 sm:text-sm ${
+  `mt-1 h-11 w-full rounded-md border bg-white px-4 text-base font-normal text-[#112B3C] outline-none transition placeholder:text-slate-400 focus:ring-2 sm:text-sm ${
     hasError
       ? "border-red-400 focus:border-red-500 focus:ring-red-200"
       : "border-slate-300 focus:border-[#C79B50] focus:ring-[#C79B50]/20"
@@ -45,7 +45,7 @@ export function PasswordField({ label, name, error, hint, ...props }) {
           type={visible ? "text" : "password"}
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? `${name}-error` : hint ? `${name}-hint` : undefined}
-          className={`${inputClass(error)} pr-16`}
+          className={`${inputClass(error)} pr-12`}
           {...props}
         />
         <button
@@ -53,9 +53,21 @@ export function PasswordField({ label, name, error, hint, ...props }) {
           onClick={() => setVisible((v) => !v)}
           aria-label={visible ? "Hide password" : "Show password"}
           aria-pressed={visible}
-          className="absolute right-2 top-1/2 mt-[3px] -translate-y-1/2 rounded px-2 py-1 text-xs font-semibold text-[#B58A45] transition hover:bg-[#FAF6EE]"
+          title={visible ? "Hide password" : "Show password"}
+          className="absolute right-2 top-1/2 mt-[2px] flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-md text-slate-500 transition hover:text-[#B58A45]"
         >
-          {visible ? "Hide" : "Show"}
+          {visible ? (
+            <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M3 3l18 18" />
+              <path d="M10.6 5.1A10.4 10.4 0 0 1 12 5c6 0 9.5 7 9.5 7a17 17 0 0 1-3.1 4M6.6 6.6C3.9 8.4 2.5 12 2.5 12s3.5 7 9.5 7a9.7 9.7 0 0 0 5.4-1.6" />
+              <path d="M9.9 9.9a3 3 0 0 0 4.2 4.2" />
+            </svg>
+          ) : (
+            <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M2.5 12S6 5 12 5s9.5 7 9.5 7-3.5 7-9.5 7-9.5-7-9.5-7Z" />
+              <circle cx="12" cy="12" r="3" />
+            </svg>
+          )}
         </button>
       </div>
       {error ? (
@@ -81,7 +93,7 @@ export function SubmitButton({ loading, children, loadingText = "Please wait…"
     <button
       type="submit"
       disabled={loading}
-      className="flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-md bg-[#C79B50] text-sm font-semibold text-white transition-all duration-300 hover:bg-[#B38842] hover:shadow-md disabled:cursor-wait disabled:opacity-70"
+      className="flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-md bg-[#C79B50] text-sm font-semibold text-white transition-all duration-300 hover:bg-[#B38842] hover:shadow-md disabled:cursor-wait disabled:opacity-70"
     >
       {loading ? (
         <>

@@ -9,9 +9,28 @@
     <meta name="description" content="Zorant Technology delivers ERP, e-commerce, school management, digital marketing, and web development solutions." />
     <meta name="theme-color" content="#0b132b" />
     <title>Zorant Technology  |  Zorant Group Private</title>
+    <script>
+      try {
+        var t = localStorage.getItem("theme");
+        if (t === "dark" || (!t && matchMedia("(prefers-color-scheme: dark)").matches)) document.documentElement.classList.add("dark");
+      } catch (e) {}
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" />
   </head>
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
+    <!-- Google Translate: loaded only when Bengali is selected (see LanguageToggle.jsx) -->
+    <div id="google_translate_element" hidden></div>
+    <script>
+      if (document.cookie.indexOf("googtrans=/en/bn") !== -1) {
+        window.googleTranslateElementInit = function () {
+          new google.translate.TranslateElement({ pageLanguage: "en", includedLanguages: "en,bn", autoDisplay: false }, "google_translate_element");
+        };
+        var gt = document.createElement("script");
+        gt.src = "https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
+        document.body.appendChild(gt);
+      }
+    </script>
   </body>
 </html>

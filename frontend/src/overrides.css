@@ -1,0 +1,29 @@
+/* Site-wide overrides kept out of index.css (loaded after it in main.jsx). */
+
+/* Mobile readability: no text below 11px, no iOS zoom on form fields */
+@media (max-width:640px){
+  .text-\[9px\],.text-\[10px\]{font-size:11px!important}
+  input,select,textarea{font-size:16px!important}
+}
+
+/* Login / signup fill exactly one screen (header is 4rem + 1px border).
+   On desktop the page is drawn at 110%, so divide the viewport by 1.1. */
+.auth-screen{min-height:calc(100dvh - 4rem - 1px)}
+@media (min-width:1200px){.auth-screen{min-height:calc(100dvh / 1.1 - 4rem - 1px)}}
+.auth-screen>.auth-bottom{margin-top:auto}
+.auth-screen>div:first-of-type{margin-block:auto}
+@media (max-height:780px){.auth-screen{padding-top:.75rem}}
+
+/* Google Translate: hide Google's bar, tooltip and highlight so only our EN | বাংলা switch shows */
+.goog-te-banner-frame, iframe.skiptranslate, .skiptranslate > iframe, #goog-gt-tt, .goog-te-balloon-frame, .VIpgJd-ZVi9od-ORHb-OEVmcd, .VIpgJd-ZVi9od-aZ2wEe-wOHMyf { display: none !important; }
+body { top: 0 !important; position: static !important; }
+.goog-text-highlight { background: none !important; box-shadow: none !important; }
+font { background: transparent !important; box-shadow: none !important; }
+html[lang="bn"] body, .translated-ltr body { font-family: "Noto Sans Bengali", Inter, sans-serif; }
+/* Bengali text is longer: tighten the header on laptop-size screens */
+@media (min-width:1024px) and (max-width:1500px){
+  .translated-ltr header nav { gap: 1.25rem !important; }
+  .translated-ltr header nav :is(a, button) { font-size: 14px !important; }
+  .translated-ltr header > div > div:last-child { gap: .5rem; }
+  .translated-ltr header > div > div:last-child a { padding-inline: .75rem; font-size: 13px; }
+}

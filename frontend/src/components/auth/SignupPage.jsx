@@ -75,7 +75,7 @@ export default function SignupPage() {
     >
       {fromQuote && <QuoteNotice />}
 
-      <form onSubmit={handleSubmit} noValidate className="space-y-4">
+      <form onSubmit={handleSubmit} noValidate className="space-y-3">
         <FormError>{formError}</FormError>
 
         <TextField
@@ -100,7 +100,7 @@ export default function SignupPage() {
           error={errors.email}
         />
 
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid gap-3 sm:grid-cols-2">
           <PasswordField
             label="Password"
             name="password"

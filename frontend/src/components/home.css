@@ -187,6 +187,29 @@
 @media (max-width: 640px) {
   .zh-hero .zh-featured { display: block; margin-top: 32px; }
   .zh-hero .zh-featured-all { display: none; }
-  #services { display: none; }
 }
-#zh-featured-title { scroll-margin-top: 90px; }
+#services { scroll-margin-top: 100px; }
+
+/* "Who we help" section (Services.jsx) */
+.zh-who-help-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.zh-who-card { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 28px 24px; transition: box-shadow .25s, transform .25s, border-color .25s; }
+.zh-who-card:hover { box-shadow: 0 16px 36px #101b2b14; transform: translateY(-3px); border-color: #c6984f80; }
+.zh-who-icon { width: 48px; height: 48px; border-radius: 10px; display: grid; place-items: center; background: #c6984f1a; color: #b67f34; margin-bottom: 18px; }
+.zh-who-icon svg { width: 24px; height: 24px; }
+.zh-who-card h3 { font: 700 19px/1.3 Manrope, sans-serif; color: var(--navy); margin: 0 0 8px; }
+.zh-who-card > p { font-size: 15px; line-height: 1.6; color: var(--muted); margin: 0 0 18px; }
+.zh-who-label { font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #8a6a35; margin-bottom: 8px; }
+.zh-who-card ul { list-style: none; margin: 0 0 22px; padding: 0; display: grid; gap: 6px; }
+.zh-who-card li { position: relative; padding-left: 20px; font-size: 14px; color: var(--navy); }
+.zh-who-card li::before { content: ""; position: absolute; left: 2px; top: 6px; width: 9px; height: 5px; border-left: 2px solid var(--gold); border-bottom: 2px solid var(--gold); transform: rotate(-45deg); }
+.zh-who-card a { margin-top: auto; font-size: 14px; font-weight: 700; color: var(--gold); }
+.zh-who-card a:hover { color: var(--navy); }
+@media (max-width: 1100px) { .zh-who-help-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px) {
+  .zh-who-help-grid { grid-template-columns: 1fr; gap: 12px; }
+  .zh-who-card { padding: 20px 18px; }
+  .zh-who-card:hover { transform: none; }
+  .zh-who-card h3 { font-size: 17px; }
+  .zh-who-card > p { font-size: 14px; margin-bottom: 14px; }
+  .zh-who-card ul { margin-bottom: 16px; }
+}

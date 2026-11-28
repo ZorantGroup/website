@@ -28,9 +28,6 @@ export default function Hero() {
             <a className="button button-gold" href="/get-a-quote">
               Get a free quote <Arrow />
             </a>
-            <a className="zh-link" href="#services">
-              Explore services <Arrow />
-            </a>
           </div>
         </div>
 

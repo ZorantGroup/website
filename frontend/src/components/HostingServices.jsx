@@ -114,7 +114,7 @@
 
 //         <div className="absolute inset-0 bg-gradient-to-r from-[#102D3D] via-[#102D3D]/90 to-[#102D3D]/40" />
 
-//         <div className="relative mx-auto flex max-w-7xl flex-col justify-center px-6 py-12 sm:py-16 lg:min-h-[320px] lg:px-8">
+//         <div className="relative mx-auto flex max-w-[1480px] flex-col justify-center px-6 py-12 sm:py-16 lg:min-h-[320px] lg:px-4">
 //           <ScrollReveal className="max-w-2xl">
 
 //             <div className="mb-4 flex items-center gap-3">
@@ -151,7 +151,7 @@
 
 //       {/* DOMAIN SEARCH */}
 //       <section className="bg-[#0B2635] px-5 py-10 text-white sm:px-6 lg:py-12">
-//         <div className="mx-auto max-w-6xl">
+//         <div className="mx-auto max-w-[1480px]">
 
 //           <ScrollReveal className="mb-7 text-center">
 //             <span className="text-xs font-bold uppercase tracking-[2px] text-[#D6AB64]">
@@ -307,7 +307,7 @@
 
 //       {/* WHAT WE OFFER */}
 //       <section className="bg-[#F7F8F9] px-5 py-10 sm:px-6 lg:py-12">
-//         <div className="mx-auto max-w-6xl">
+//         <div className="mx-auto max-w-[1480px]">
 
 //           <ScrollReveal className="mb-7 flex flex-col justify-between gap-4 md:flex-row md:items-end">
 //             <div>
@@ -369,7 +369,7 @@
 
 //       {/* WHY CHOOSE ZORANT */}
 //       <section className="bg-white px-5 py-10 sm:px-6 lg:py-12">
-//         <div className="mx-auto grid max-w-6xl items-center gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
+//         <div className="mx-auto grid max-w-[1480px] items-center gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
 
 //           <ScrollReveal>
 //             <span className="text-xs font-bold uppercase tracking-[2px] text-[#B58A45]">
@@ -418,7 +418,7 @@
 
 //       {/* HOW IT WORKS */}
 //       <section className="bg-[#F7F8F9] px-5 py-10 sm:px-6 lg:py-12">
-//         <div className="mx-auto max-w-6xl">
+//         <div className="mx-auto max-w-[1480px]">
 
 //           <ScrollReveal className="mb-7 text-center">
 //             <span className="text-xs font-bold uppercase tracking-[2px] text-[#B58A45]">
@@ -459,7 +459,7 @@
 
 //       {/* FINAL CTA */}
 //       <section className="bg-[#112B3C] px-5 py-8 text-white sm:px-6">
-//         <ScrollReveal className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-5 md:flex-row md:items-center">
+//         <ScrollReveal className="mx-auto flex max-w-[1480px] flex-col items-start justify-between gap-5 md:flex-row md:items-center">
 
 //           <div>
 //             <h2 className="text-xl font-bold sm:text-2xl">
@@ -633,7 +633,7 @@ export default function HostingServices() {
 
         <div className="absolute inset-0 bg-gradient-to-r from-[#102D3D]/95 via-[#102D3D]/85 to-[#102D3D]/40" />
 
-        <div className="relative mx-auto w-full max-w-6xl px-5 py-10 sm:px-6">
+        <div className="relative mx-auto w-full max-w-[1480px] px-5 py-10 sm:px-6">
           <ScrollReveal className="max-w-2xl">
 
             <div className="mb-3 flex items-center gap-3">
@@ -674,7 +674,7 @@ export default function HostingServices() {
         id="domain-search"
         className="scroll-mt-24 bg-[#102D3D] px-5 py-10 text-white sm:px-6 md:py-12"
       >
-        <div className="mx-auto max-w-6xl">
+        <div className="mx-auto max-w-[1480px]">
 
           <ScrollReveal className="text-center">
             <span className="text-xs font-bold uppercase tracking-[2px] text-[#E0B66E]">
@@ -860,7 +860,7 @@ export default function HostingServices() {
           className="pointer-events-none absolute -bottom-36 -right-24 h-80 w-80 rounded-full border border-[#C79B50]/20"
         />
 
-        <div className="relative mx-auto max-w-6xl">
+        <div className="relative mx-auto max-w-[1480px]">
 
           <ScrollReveal className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div>
@@ -958,7 +958,7 @@ export default function HostingServices() {
           <span className="absolute inset-[195px] rounded-full bg-[radial-gradient(circle,rgba(199,155,80,0.55),rgba(199,155,80,0)_70%)]" />
         </div>
 
-        <ScrollReveal className="relative mx-auto flex max-w-6xl flex-col items-start justify-between gap-7 md:flex-row md:items-center">
+        <ScrollReveal className="relative mx-auto flex max-w-[1480px] flex-col items-start justify-between gap-7 md:flex-row md:items-center">
 
           <div className="max-w-xl">
             <div className="flex items-center gap-3">

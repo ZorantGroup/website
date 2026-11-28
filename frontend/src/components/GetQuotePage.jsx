@@ -175,7 +175,7 @@ export default function GetQuotePage() {
       <section className="relative flex min-h-[230px] items-center overflow-hidden bg-[#112B3C] sm:min-h-[260px]">
         <div className="absolute inset-0 bg-gradient-to-r from-[#0B2635] via-[#112B3C]/95 to-[#173D50]" />
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_85%_20%,rgba(199,155,80,0.22),transparent_34%)]" />
-        <ScrollReveal className="relative mx-auto w-full max-w-6xl px-6 py-10 lg:px-8">
+        <ScrollReveal className="relative mx-auto w-full max-w-[1480px] px-6 py-10 lg:px-4">
           <div className="mb-3 flex items-center gap-3">
             <span className="h-0.5 w-8 bg-[#C79B50]" />
             <span className="text-xs font-semibold uppercase tracking-[2px] text-[#E2BD7A]">Let's Discuss Your Project</span>
@@ -193,7 +193,7 @@ export default function GetQuotePage() {
       </section>
 
       <section className="px-5 py-12 sm:px-6 md:py-16">
-        <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[0.72fr_1.28fr] lg:gap-16">
+        <div className="mx-auto grid max-w-[1480px] gap-10 lg:grid-cols-[0.72fr_1.28fr] lg:gap-16">
           <ScrollReveal>
             <span className="text-xs font-bold uppercase tracking-[2px] text-[#B58A45]">Project Enquiry</span>
             <h2 className="mt-3 text-3xl font-bold leading-tight tracking-tight sm:text-4xl">Tell us about your requirements.</h2>

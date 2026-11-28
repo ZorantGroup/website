@@ -129,7 +129,7 @@ export default function ChatAssistant() {
       {open && (
         <section className="zc-panel" role="dialog" aria-label="Zorant assistant">
           <header className="zc-head">
-            <img src="/zorant_logo_transparent.png" alt="" />
+            <img src="/zorant-logo-exact.png" alt="" />
             <div>
               <strong>Zorant Assistant</strong>
               <small><span className="zc-dot" /> Online</small>

@@ -30,7 +30,7 @@ export default function MyQuotesPage() {
           <span className="absolute inset-10 rounded-full border border-[#C79B50]/25" />
         </div>
 
-        <div className="relative mx-auto flex max-w-6xl flex-col gap-5 px-5 py-7 sm:flex-row sm:items-center sm:justify-between sm:px-6 md:py-8">
+        <div className="relative mx-auto flex max-w-[1480px] flex-col gap-5 px-5 py-7 sm:flex-row sm:items-center sm:justify-between sm:px-6 md:py-8">
           <div className="flex items-center gap-4">
             <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#F6D9A6] via-[#C79B50] to-[#7E5A2A] p-[2px]">
               <span className="flex h-full w-full items-center justify-center rounded-full bg-[#12344A] font-heading text-lg font-bold text-[#F3D19A]">
@@ -58,7 +58,7 @@ export default function MyQuotesPage() {
 
       {/* QUOTES */}
       <section className="px-5 py-8 sm:px-6 md:py-10">
-        <div className="mx-auto max-w-6xl">
+        <div className="mx-auto max-w-[1480px]">
           <div className="flex items-end justify-between gap-4">
             <div>
               <span className="text-xs font-bold uppercase tracking-[2px] text-[#B58A45]">Your Requests</span>

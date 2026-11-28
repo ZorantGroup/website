@@ -79,7 +79,7 @@
 
 //         <div className="absolute inset-0 bg-gradient-to-r from-[#0e3041]/90 via-[#0e3041]/60 to-[#0e3041]/20" />
 
-//         <ScrollReveal className="relative mx-auto flex h-full max-w-6xl flex-col justify-center px-5 sm:px-6">
+//         <ScrollReveal className="relative mx-auto flex h-full max-w-[1480px] flex-col justify-center px-5 sm:px-6">
 
 //           <span className="mb-3 h-1 w-12 bg-[#c4a46b]" />
 
@@ -112,7 +112,7 @@
 
 //       {/* ABOUT COMPANY */}
 //       <section className="bg-white px-5 sm:px-6">
-//         <div className="mx-auto grid max-w-6xl items-center gap-5 md:grid-cols-[40%_60%] md:gap-0">
+//         <div className="mx-auto grid max-w-[1480px] items-center gap-5 md:grid-cols-[40%_60%] md:gap-0">
 
 //           {/* Left Image */}
 //           <ScrollReveal direction="left" className="order-2 flex items-end justify-center self-end md:order-1 md:justify-start">
@@ -224,7 +224,7 @@
 
 //       {/* OUR TEAM */}
 //       <section className="bg-white px-5 py-10 sm:px-6 md:py-12">
-//         <div className="mx-auto max-w-6xl">
+//         <div className="mx-auto max-w-[1480px]">
 
 //           <ScrollReveal className="text-center">
 //             <span className="text-xs font-bold uppercase tracking-[2px] text-[#b99862]">
@@ -281,7 +281,7 @@
 
 //       {/* CLIENT PLACEHOLDERS */}
 //       <section className="bg-[#f7f8f9] px-5 py-10 sm:px-6 md:py-12">
-//         <div className="mx-auto max-w-6xl">
+//         <div className="mx-auto max-w-[1480px]">
 
 //           <ScrollReveal className="text-center">
 //             <span className="text-xs font-bold uppercase tracking-[2px] text-[#b99862]">
@@ -331,6 +331,10 @@
 import { useEffect, useRef } from "react";
 import ScrollReveal from "./ScrollReveal";
 import { ServiceIcon } from "./Services";
+import { services as homeServices } from "../data/content";
+import "./home.css";
+
+const serviceTags = ["Operations", "Commerce", "Education", "Marketing", "Web", "Infrastructure"];
 import {
   FaLayerGroup,
   FaShoppingBag,
@@ -547,7 +551,7 @@ function ClientMarquee() {
 
   return (
     <section className="overflow-hidden bg-[#F7F8F9] px-5 py-10 sm:px-6 md:py-12">
-      <div className="mx-auto max-w-6xl">
+      <div className="mx-auto max-w-[1480px]">
 
         {/* SECTION HEADING */}
         <ScrollReveal className="text-center">
@@ -654,7 +658,7 @@ export default function AboutPage() {
           className="pointer-events-none absolute -left-24 -top-24 h-64 w-64 rounded-full border border-dashed border-[#C79B50]/25"
         />
 
-        <div className="relative mx-auto grid max-w-6xl items-center gap-6 px-5 py-7 sm:px-6 md:py-8 lg:grid-cols-[1.3fr_0.7fr]">
+        <div className="relative mx-auto grid max-w-[1480px] items-center gap-6 px-5 py-7 sm:px-6 md:py-8 lg:grid-cols-[1.3fr_0.7fr]">
           {/* LEFT: TEXT */}
           <ScrollReveal>
             <nav
@@ -715,7 +719,7 @@ export default function AboutPage() {
               <span className="absolute inset-[52px] rounded-full bg-gradient-to-br from-[#F6D9A6] via-[#C79B50] to-[#7E5A2A] p-[2px] shadow-[0_0_50px_rgba(199,155,80,0.45)]">
                 <span className="flex h-full w-full items-center justify-center rounded-full bg-white">
                   <img
-                    src="/zorant_logo_transparent.png"
+                    src="/zorant-logo-exact.png"
                     alt=""
                     className="h-10 w-10 object-contain"
                   />
@@ -743,7 +747,7 @@ export default function AboutPage() {
 
       {/* ABOUT COMPANY */}
       <section className="bg-white px-5 sm:px-6">
-        <div className="mx-auto grid max-w-6xl items-center gap-5 md:grid-cols-[40%_60%] md:gap-0">
+        <div className="mx-auto grid max-w-[1480px] items-center gap-5 md:grid-cols-[40%_60%] md:gap-0">
 
           {/* LEFT IMAGE */}
           <ScrollReveal
@@ -807,68 +811,36 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* WHAT WE DO */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#0B2635] via-[#0E3041] to-[#112B3C] px-5 py-10 sm:px-6 md:py-12">
-        {/* Faint rings in the corners */}
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-28 -top-28 h-72 w-72 rounded-full border border-dashed border-[#C79B50]/20"
-        />
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute -bottom-32 -left-24 h-72 w-72 rounded-full border border-[#C79B50]/10"
-        />
-
-        <div className="relative mx-auto max-w-6xl">
-
-          <ScrollReveal className="text-center">
-            <span className="text-sm font-bold uppercase tracking-[2px] text-[#E6BE80] sm:text-[15px]">
-              Our Expertise
-            </span>
-
-            <h2 className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl">
-              What We Do
-            </h2>
-
-            <p className="mx-auto mt-3 max-w-xl text-base leading-7 text-slate-300">
-              Practical software and digital services
-              for modern businesses.
-            </p>
+      {/* WHAT WE DO — same card style as the homepage services */}
+      <section className="zh-services" aria-labelledby="about-services-title">
+        <div className="container">
+          <ScrollReveal className="zh-section-head">
+            <span className="text-xs font-bold uppercase tracking-[2px] text-[#B99862]">Our Expertise</span>
+            <h2 id="about-services-title">What We Do</h2>
+            <p>Practical software and digital services for modern businesses.</p>
           </ScrollReveal>
-
-          <div className="mt-9 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {services.map((service, index) => (
-              <ScrollReveal
-                as="article"
-                delay={(index % 3) * 100}
-                key={service.number}
-                className="group flex min-h-64 flex-col rounded-xl border border-white/10 bg-white/[0.04] p-6 backdrop-blur-sm transition duration-300 hover:-translate-y-1 hover:border-[#C79B50]/60 hover:bg-white/[0.07] sm:p-7"
-              >
-                <div className="flex items-center justify-between gap-4">
-                  <span className="grid h-16 w-16 shrink-0 place-items-center rounded-full border-2 border-[#C79B50] bg-white text-[#B67F34] shadow-[0_0_20px_rgba(199,155,80,0.18)] [&_svg]:h-7 [&_svg]:w-7">
-                    <ServiceIcon index={index} />
-                  </span>
-                  <span className="font-heading text-base font-bold tracking-[0.12em] text-[#E6BE80]">
-                    {service.number}
-                  </span>
-                </div>
-
-                <h3 className="mt-6 text-xl font-bold leading-snug text-white">
-                  {service.title}
-                </h3>
-
-                <p className="mt-2 text-base leading-7 text-slate-300">
-                  {service.description}
-                </p>
-              </ScrollReveal>
-            ))}
+          <div className="zh-service-grid">
+            {homeServices.map((service, index) => {
+              const isHosting = service.title === "Hosting Services";
+              return (
+                <ScrollReveal as="article" className="zh-service-card" delay={(index % 3) * 100} key={service.title}>
+                  <span className="zh-tag">{serviceTags[index]}</span>
+                  <div className="zh-service-icon"><ServiceIcon index={index} /></div>
+                  <h3>{service.title}</h3>
+                  <p>{service.text}</p>
+                  <a href={isHosting ? "/hosting-services" : `/get-a-quote?service=${encodeURIComponent(service.title)}`}>
+                    {isHosting ? "View plans" : "Get a quote"} <span aria-hidden="true">→</span>
+                  </a>
+                </ScrollReveal>
+              );
+            })}
           </div>
         </div>
       </section>
 
       {/* OUR TEAM */}
       <section className="bg-[#F8F6F1] px-5 py-10 sm:px-6 md:py-12">
-        <div className="mx-auto max-w-6xl">
+        <div className="mx-auto max-w-[1480px]">
 
           <ScrollReveal className="text-center">
             <span className="text-xs font-bold uppercase tracking-[2px] text-[#B99862]">

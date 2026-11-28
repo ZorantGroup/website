@@ -45,7 +45,7 @@ export default function AuthLayout({ eyebrow, title, subtitle, children, footer 
             <div className="flex items-center gap-3">
               <span className="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-[#F6D9A6] via-[#C79B50] to-[#7E5A2A] p-[2px]">
                 <span className="flex h-full w-full items-center justify-center rounded-full bg-white">
-                  <img src="/zorant_logo_transparent.png" alt="" className="h-7 w-7 object-contain" />
+                  <img src="/zorant-logo-exact.png" alt="" className="h-7 w-7 object-contain" />
                 </span>
               </span>
               <span className="text-xs font-bold uppercase tracking-[2px] text-[#E6BE80]">

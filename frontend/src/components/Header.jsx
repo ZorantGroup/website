@@ -132,7 +132,7 @@ export default function Header() {
     <>
       {/* MAIN NAVBAR */}
       <header className="sticky top-0 z-50 border-b border-gray-100 bg-white shadow-md">
-        <div className="mx-auto grid h-16 max-w-7xl grid-cols-[1fr_auto] items-center gap-4 px-5 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:px-8">
+        <div className="mx-auto grid h-16 max-w-[1480px] grid-cols-[1fr_auto] items-center gap-4 px-5 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:px-4">
 
           {/* LEFT: LOGO */}
           <div className="justify-self-start">

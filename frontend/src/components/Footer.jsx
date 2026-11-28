@@ -46,7 +46,7 @@ export default function Footer() {
   return (
     <footer className="bg-[#102D3D] text-[#B8C7D0]">
 
-      <div className="mx-auto grid max-w-7xl grid-cols-2 gap-x-6 gap-y-7 px-5 py-8 sm:px-6 lg:grid-cols-[1.2fr_0.7fr_1.1fr_1fr] lg:gap-10 lg:px-8">
+      <div className="mx-auto grid max-w-[1480px] grid-cols-2 gap-x-6 gap-y-7 px-5 py-8 sm:px-6 lg:grid-cols-[1.2fr_0.7fr_1.1fr_1fr] lg:gap-10 lg:px-4">
 
         {/* BRAND */}
         <ScrollReveal className="col-span-2 sm:col-span-1">
@@ -190,7 +190,7 @@ export default function Footer() {
 
       {/* COPYRIGHT */}
       <div className="border-t border-white/10">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-5 py-3 sm:px-6 lg:px-8">
+        <div className="mx-auto flex max-w-[1480px] items-center justify-between gap-3 px-5 py-3 sm:px-6 lg:px-4">
 
           <p className="text-xs text-[#9FB0BC]">
             © {new Date().getFullYear()} Zorant Group

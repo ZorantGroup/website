@@ -42,7 +42,7 @@ function SidebarContent({ path, unread, onNavigate }) {
       <a href="/admin" className="flex items-center gap-3 px-5 py-4" onClick={onNavigate}>
         <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#F6D9A6] via-[#C79B50] to-[#7E5A2A] p-[2px]">
           <span className="flex h-full w-full items-center justify-center rounded-full bg-white">
-            <img src="/zorant_logo_transparent.png" alt="" className="h-7 w-7 object-contain" />
+            <img src="/zorant-logo-exact.png" alt="" className="h-7 w-7 object-contain" />
           </span>
         </span>
         <span className="leading-tight">

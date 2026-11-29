@@ -17,14 +17,23 @@ function setLanguage(language) {
 export default function LanguageToggle({ className = "" }) {
   const language = getLanguage();
   return (
-    <label translate="no" className={`notranslate relative flex h-9 w-[112px] shrink-0 items-center whitespace-nowrap rounded-full border border-slate-200 px-3 text-sm font-semibold text-[#112B3C] transition hover:border-[#C79B50] hover:text-[#C79B50] sm:h-10 xl:w-[150px] ${className}`}>
-      <span className="mr-1.5 hidden xl:inline">Language</span>
-      <select value={language} onChange={(event) => setLanguage(event.target.value)} aria-label="Select language" className="w-full min-w-0 cursor-pointer appearance-none truncate bg-transparent pr-4 outline-none">
-        <option value="en">English</option>
-        <option value="hi">हिन्दी</option>
-        <option value="bn">বাংলা</option>
+    <label translate="no" className={`notranslate flex h-10 shrink-0 items-center gap-2 whitespace-nowrap text-base font-normal text-black transition-colors hover:text-[#C79B50] ${className}`}>
+      <svg
+        aria-hidden="true"
+        className="h-5 w-5 shrink-0"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+        strokeWidth="1.8"
+      >
+        <circle cx="12" cy="12" r="9" />
+        <path d="M3 12h18M12 3c2.4 2.45 3.65 5.45 3.65 9S14.4 18.55 12 21c-2.4-2.45-3.65-5.45-3.65-9S9.6 5.45 12 3Z" />
+      </svg>
+      <select value={language} onChange={(event) => setLanguage(event.target.value)} aria-label="Select language" className="w-auto cursor-pointer appearance-none bg-transparent text-black outline-none">
+        <option className="text-black" value="en">English</option>
+        <option className="text-black" value="hi">हिन्दी</option>
+        <option className="text-black" value="bn">বাংলা</option>
       </select>
-      <span aria-hidden="true" className="pointer-events-none absolute right-2 text-[10px]">▾</span>
     </label>
   );
 }

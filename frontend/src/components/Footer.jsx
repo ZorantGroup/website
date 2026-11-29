@@ -1,4 +1,3 @@
-
 import ScrollReveal from "./ScrollReveal";
 import {
   FaFacebookF,
@@ -45,9 +44,7 @@ function ColumnHeading({ children }) {
 export default function Footer() {
   return (
     <footer className="bg-[#102D3D] text-[#B8C7D0]">
-
       <div className="mx-auto grid max-w-[1480px] grid-cols-2 gap-x-6 gap-y-7 px-5 py-8 sm:px-6 lg:grid-cols-[1.2fr_0.7fr_1.1fr_1fr] lg:gap-10 lg:px-4">
-
         {/* BRAND */}
         <ScrollReveal className="col-span-2 sm:col-span-1">
           <a
@@ -62,10 +59,9 @@ export default function Footer() {
           </a>
 
           <p className="mt-3 max-w-xs text-sm leading-6">
-            A part of Zorant Group Private Limited.
-            We provide practical software, web,
-            hosting, and digital solutions for
-            growing businesses.
+            A part of Zorant Group Private Limited. We provide practical
+            software, web, hosting, and digital solutions for growing
+            businesses.
           </p>
 
           {/* SOCIAL MEDIA ICONS */}
@@ -133,7 +129,10 @@ export default function Footer() {
 
           <ul className="mt-3 space-y-2.5 text-sm leading-5">
             <li className="flex gap-3">
-              <FaMapMarkerAlt className="mt-0.5 shrink-0 text-[#C79B50]" aria-hidden="true" />
+              <FaMapMarkerAlt
+                className="mt-0.5 shrink-0 text-[#C79B50]"
+                aria-hidden="true"
+              />
               <span>
                 <span className="sr-only">Office: </span>
                 32/3/J Gariahat Road, South Kolkata – 700031
@@ -141,18 +140,24 @@ export default function Footer() {
             </li>
 
             <li className="flex gap-3">
-              <FaEnvelope className="mt-0.5 shrink-0 text-[#C79B50]" aria-hidden="true" />
+              <FaEnvelope
+                className="mt-0.5 shrink-0 text-[#C79B50]"
+                aria-hidden="true"
+              />
               <a
                 href="mailto:info@zorantgroup.com"
                 className="break-all transition-colors hover:text-white"
               >
                 <span className="sr-only">Email: </span>
-                info@zorantgroup.com
+                info@zoranttechnology.com
               </a>
             </li>
 
             <li className="flex gap-3">
-              <FaPhoneAlt className="mt-0.5 shrink-0 text-[#C79B50]" aria-hidden="true" />
+              <FaPhoneAlt
+                className="mt-0.5 shrink-0 text-[#C79B50]"
+                aria-hidden="true"
+              />
               <a
                 href="tel:+919007003794"
                 className="transition-colors hover:text-white"
@@ -185,16 +190,14 @@ export default function Footer() {
             </div>
           </div>
         </ScrollReveal>
-
       </div>
 
       {/* COPYRIGHT */}
       <div className="border-t border-white/10">
         <div className="mx-auto flex max-w-[1480px] items-center justify-between gap-3 px-5 py-3 sm:px-6 lg:px-4">
-
           <p className="text-xs text-[#9FB0BC]">
-            © {new Date().getFullYear()} Zorant Group
-            Private Limited. All rights reserved.
+            © {new Date().getFullYear()} Zorant Group Private Limited. All
+            rights reserved.
           </p>
 
           <button
@@ -210,10 +213,8 @@ export default function Footer() {
           >
             ↑
           </button>
-
         </div>
       </div>
-
     </footer>
   );
 }

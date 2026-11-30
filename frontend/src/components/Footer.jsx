@@ -145,7 +145,7 @@ export default function Footer() {
                 aria-hidden="true"
               />
               <a
-                href="mailto:info@zorantgroup.com"
+                href="mailto:info@zoranttechnology.com"
                 className="break-all transition-colors hover:text-white"
               >
                 <span className="sr-only">Email: </span>

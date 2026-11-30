@@ -126,9 +126,6 @@ export default function SignupPage() {
           Create account
         </SubmitButton>
 
-        <p className="text-center text-xs leading-5 text-slate-500">
-          Demo mode: accounts are saved only in this browser.
-        </p>
       </form>
     </AuthLayout>
   );

@@ -4,9 +4,12 @@ import './index.css'
 import "./overrides.css";
 import "./dark.css";
 import App from './App.jsx'
+import { bootstrapAuth } from './lib/auth';
 
-createRoot(document.getElementById('root')).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-)
+bootstrapAuth().finally(() => {
+  createRoot(document.getElementById('root')).render(
+    <StrictMode>
+      <App />
+    </StrictMode>,
+  )
+});

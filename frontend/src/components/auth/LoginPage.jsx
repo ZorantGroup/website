@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { DEMO_ACCOUNT, DEMO_ADMIN, isAdmin, safeNext, signIn } from "../../lib/auth";
+import { isAdmin, safeNext, signIn } from "../../lib/auth";
 import useAuth from "../../lib/useAuth";
 import AuthLayout from "./AuthLayout";
 import { FormError, PasswordField, QuoteNotice, SubmitButton, TextField } from "./AuthFields";
@@ -9,137 +9,40 @@ const params = () => new URLSearchParams(window.location.search);
 export default function LoginPage() {
   const user = useAuth();
   const requestedNext = params().get("next");
-  // Admins go to the admin portal unless a specific page was requested.
-  // Admins always enter through the admin portal. Client return paths never
-  // override this role-based destination.
-  const nextFor = (account) => isAdmin(account) ? "/admin" : safeNext(requestedNext, "/my-quotes");
   const fromQuote = params().get("reason") === "quote";
-
+  const nextFor = (account) => isAdmin(account) ? "/admin" : safeNext(requestedNext, "/my-quotes");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [errors, setErrors] = useState({});
   const [formError, setFormError] = useState("");
   const [loading, setLoading] = useState(false);
-  const [showReset, setShowReset] = useState(false);
 
-  // Already logged in? Go straight on.
-  useEffect(() => {
-    if (user) window.location.replace(nextFor(user));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [user]);
+  useEffect(() => { if (user) window.location.replace(nextFor(user)); }, [user]);
 
   const handleSubmit = async (event) => {
     event.preventDefault();
     const found = {};
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) found.email = "Enter a valid email address.";
     if (!password) found.password = "Enter your password.";
-    setErrors(found);
-    setFormError("");
-    if (Object.keys(found).length) {
-      document.getElementById(Object.keys(found)[0])?.focus();
-      return;
-    }
-
+    setErrors(found); setFormError("");
+    if (Object.keys(found).length) return;
     setLoading(true);
-    try {
-      const account = await signIn({ email, password });
-      window.location.href = nextFor(account);
-    } catch (error) {
-      setFormError(error.message);
-      setLoading(false);
-    }
+    try { const account = await signIn({ email, password }); window.location.href = nextFor(account); }
+    catch (error) { setFormError(error.message); setLoading(false); }
   };
-
-  const fillDemo = (account = DEMO_ACCOUNT) => {
-    setEmail(account.email);
-    setPassword(account.password);
-    setErrors({});
-    setFormError("");
-  };
-
-  const signupHref = `/signup${window.location.search}`;
 
   return (
-    <AuthLayout
-      eyebrow="Welcome back"
-      title="Log in to your account"
-      subtitle="Access your quote requests and send new ones."
-      footer={
-        <>
-          New to Zorant?{" "}
-          <a href={signupHref} className="font-semibold text-[#B58A45] hover:underline">
-            Create a free account →
-          </a>
-        </>
-      }
-    >
+    <AuthLayout eyebrow="Welcome back" title="Log in to your account" subtitle="Access your quote requests and send new ones." footer={<><span>New to Zorant? </span><a href={`/signup${window.location.search}`} className="font-semibold text-[#B58A45] hover:underline">Create a free account →</a></>}>
       {fromQuote && <QuoteNotice />}
-
       <form onSubmit={handleSubmit} noValidate className="space-y-3">
         <FormError>{formError}</FormError>
-
-        <TextField
-          label="Email"
-          name="email"
-          type="email"
-          autoComplete="email"
-          inputMode="email"
-          placeholder="you@company.com"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          error={errors.email}
-        />
-
+        <TextField label="Email" name="email" type="email" autoComplete="email" inputMode="email" placeholder="you@company.com" value={email} onChange={(e) => setEmail(e.target.value)} error={errors.email} />
         <div>
-          <PasswordField
-            label="Password"
-            name="password"
-            autoComplete="current-password"
-            placeholder="Your password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            error={errors.password}
-          />
-          <div className="mt-2 text-right">
-            <button
-              type="button"
-              onClick={() => setShowReset((v) => !v)}
-              className="text-xs font-semibold text-[#B58A45] hover:underline"
-              aria-expanded={showReset}
-            >
-              Forgot password?
-            </button>
-          </div>
-          {showReset && (
-            <p className="mt-1 rounded-md bg-slate-50 px-3 py-2 text-xs leading-5 text-slate-600">
-              Password reset by email will be available when the live account system is connected. For now, use the demo account below or create a new account.
-            </p>
-          )}
+          <PasswordField label="Password" name="password" autoComplete="current-password" placeholder="Your password" value={password} onChange={(e) => setPassword(e.target.value)} error={errors.password} />
+          <div className="mt-2 text-right"><a href="/forgot-password" className="text-xs font-semibold text-[#B58A45] hover:underline">Forgot password?</a></div>
         </div>
-
-        <SubmitButton loading={loading} loadingText="Logging in…">
-          Log in
-        </SubmitButton>
+        <SubmitButton loading={loading} loadingText="Logging in…">Log in</SubmitButton>
       </form>
-
-      {/* DEMO ACCOUNT */}
-      <div className="mt-3 flex flex-wrap items-center gap-2 rounded-lg border border-dashed border-[#C79B50]/60 bg-[#FAF6EE]/60 px-3 py-2">
-        <span className="text-xs font-bold uppercase tracking-[1.5px] text-[#B58A45]">Try a demo:</span>
-        {[
-          ["Client", DEMO_ACCOUNT],
-          ["Admin", DEMO_ADMIN],
-        ].map(([label, account]) => (
-          <button
-            key={account.email}
-            type="button"
-            onClick={() => fillDemo(account)}
-            title={`${account.email} · ${account.password}`}
-            className="rounded-full border border-[#C79B50] px-3 py-1 text-xs font-bold text-[#112B3C] transition hover:bg-[#C79B50] hover:text-white"
-          >
-            {label}
-          </button>
-        ))}
-      </div>
     </AuthLayout>
   );
 }

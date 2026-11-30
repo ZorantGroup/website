@@ -31,7 +31,7 @@ const clearDraft = () => {
   }
 };
 
-const EMAIL = "info@zorantgroup.com";
+const EMAIL = "info@zoranttechnology.com";
 const PHONE = "+91 9007003794";
 const PHONE_HREF = `tel:${PHONE.replace(/\s/g, "")}`;
 const services = serviceData.map((s) => s.title);
@@ -148,20 +148,6 @@ export default function GetQuotePage() {
     setSaving(false);
     clearDraft();
 
-    const subject = `Quote request: ${form.service}`;
-    const body = [
-      `Request ID: ${entry.id}`,
-      `Name: ${form.name.trim()}`,
-      `Email: ${form.email.trim()}`,
-      `Phone: ${form.phone.trim()}`,
-      `Company: ${form.company.trim() || "Not provided"}`,
-      `Service: ${form.service}`,
-      `Budget: ${form.budget || "Not provided"}`,
-      "",
-      "Project Description:",
-      form.description.trim(),
-    ].join("\n");
-    window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     setSubmitted(entry);
   };
 

@@ -15,6 +15,7 @@ export default function MyQuotesPage() {
   const [error, setError] = useState("");
 
   useEffect(() => {
+    // Load quotes after we know which user is signed in, and show loading text while waiting.
     if (!user) window.location.replace(loginUrl("/my-quotes"));
     else if (isAdmin(user)) window.location.replace("/admin");
     if (user && !isAdmin(user)) getMyQuotes().then(setQuotes).catch((e) => setError(e.message)).finally(() => setLoading(false));

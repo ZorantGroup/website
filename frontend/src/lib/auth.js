@@ -20,6 +20,7 @@ export function subscribe(callback) {
 }
 
 export function bootstrapAuth() {
+  // Check the saved login before showing the app, so private pages do not flash briefly.
   if (!authPromise) {
     authPromise = request("GET", "/auth/me")
       .then((payload) => { currentUser = payload?.user || null; authReady = true; emitChange(); return currentUser; })
@@ -60,6 +61,7 @@ export async function getMyQuotes() {
 }
 
 export function safeNext(value, fallback = "/") {
+  // Only accept paths inside this website after login. This blocks unsafe external redirects.
   return value && value.startsWith("/") && !value.startsWith("//") ? value : fallback;
 }
 

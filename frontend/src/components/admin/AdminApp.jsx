@@ -14,6 +14,7 @@ import { outlineButton } from "./adminFormat";
 export default function AdminApp() {
   const user = useAuth();
   const path = window.location.pathname.replace(/\/+$/, "");
+  // Check access before opening any admin page. The backend also checks access for safety.
 
   useEffect(() => {
     if (!user) window.location.replace(loginUrl(path + window.location.search));

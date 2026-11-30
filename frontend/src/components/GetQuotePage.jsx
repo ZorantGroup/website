@@ -8,6 +8,7 @@ import ScrollReveal from "./ScrollReveal";
 const DRAFT_KEY = "zorant_quote_draft";
 
 const readDraft = () => {
+  // Keep the form details while the visitor goes to login or signup.
   try {
     return JSON.parse(sessionStorage.getItem(DRAFT_KEY)) || null;
   } catch {
@@ -57,6 +58,7 @@ const getInitialForm = () => {
 };
 
 const validate = (form) => {
+  // Show quick errors here; the backend checks these fields again before saving.
   const errors = {};
   if (!form.name.trim()) errors.name = "Please enter your name.";
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) errors.email = "Please enter a valid email address.";

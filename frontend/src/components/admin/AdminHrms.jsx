@@ -53,6 +53,7 @@ function Actions({ onView, onEdit, onDelete }) {
 }
 
 function useHrmsData(loader) {
+  // All HRMS pages use this loader, so loading, errors, and refreshes work the same way.
   const [data, setData] = useState(null); const [error, setError] = useState("");
   const load = useCallback(() => loader().then(setData).catch((e) => setError(e.message)), [loader]);
   useEffect(() => { load(); return subscribeHrms(load); }, [load]);

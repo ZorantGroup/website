@@ -42,6 +42,7 @@ const AdminApp = lazy(() => import("./components/admin/AdminApp"));
 
 function App() {
   const path = window.location.pathname;
+  // This small path router keeps the site dependency-free and supports direct page refreshes.
   const isAuthPage = ["/login", "/signup", "/forgot-password", "/reset-password"].includes(path);
 
   // Admin portal has its own layout (no public header/footer).

@@ -2,7 +2,7 @@ import ScrollReveal from "./ScrollReveal";
 import {
   FaFacebookF,
   FaInstagram,
-  FaTwitter,
+  FaLinkedinIn,
   FaMapMarkerAlt,
   FaEnvelope,
   FaPhoneAlt,
@@ -30,7 +30,7 @@ const MAP_QUERY = encodeURIComponent("32/3/J Gariahat Road, Kolkata 700031");
 const socialLinks = [
   { name: "Facebook", href: "#", Icon: FaFacebookF },
   { name: "Instagram", href: "#", Icon: FaInstagram },
-  { name: "Twitter", href: "#", Icon: FaTwitter },
+  { name: "LinkedIn", href: "https://www.linkedin.com/company/zorant-technology/about/?viewAsMember=true", Icon: FaLinkedinIn },
 ];
 
 function ColumnHeading({ children }) {

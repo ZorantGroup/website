@@ -4,6 +4,7 @@ import useAuth from "../../lib/useAuth";
 import ScrollReveal from "../ScrollReveal";
 import { StatusBadge } from "../admin/AdminUi";
 import { formatDateTime } from "../admin/adminFormat";
+import ClientPortalLayout from "./ClientPortalLayout";
 
 const formatDate = (iso) =>
   new Date(iso).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
@@ -24,24 +25,15 @@ export default function MyQuotesPage() {
   if (!user || isAdmin(user)) return null;
 
   return (
-    <div className="bg-[#F8F6F1] text-[#112B3C]">
+    <ClientPortalLayout
+      eyebrow={`Welcome back, ${user.name.split(" ")[0]}`}
+      title="My Quotes"
+      action={<a href="/get-a-quote" className="inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-md bg-[#C79B50] px-5 text-sm font-semibold text-white transition hover:bg-[#B38842]">New Quote Request <span aria-hidden="true">→</span></a>}
+    >
       {/* QUOTES */}
       <section className="px-5 py-10 sm:px-6 md:py-12">
         <div className="mx-auto max-w-[1480px]">
-          <div className="flex items-end justify-between gap-4">
-            <div>
-              <span className="text-xs font-bold uppercase tracking-[2px] text-[#B58A45]">Welcome back, {user.name.split(" ")[0]}</span>
-              <h2 className="mt-1 text-2xl font-bold">My Quotes</h2>
-            </div>
-            <div className="flex items-center gap-4">
-              <span className="hidden text-sm text-slate-500 sm:inline">
-                {quotes.length} {quotes.length === 1 ? "request" : "requests"}
-              </span>
-              <a href="/get-a-quote" className="inline-flex items-center gap-2 whitespace-nowrap rounded-md bg-[#C79B50] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#B38842]">
-                New Quote Request <span aria-hidden="true">→</span>
-              </a>
-            </div>
-          </div>
+          <p className="mb-5 text-sm text-slate-500">{quotes.length} {quotes.length === 1 ? "request" : "requests"}</p>
 
           {loading ? <p className="mt-6 rounded-xl border border-slate-200 bg-white p-6 text-sm text-slate-500">Loading your quote requests…</p> : error ? <p className="mt-6 rounded-xl border border-rose-200 bg-rose-50 p-6 text-sm text-rose-700">{error}</p> : quotes.length === 0 ? (
             <ScrollReveal className="mt-6 flex flex-col items-center rounded-xl border border-slate-200 bg-white px-6 py-9 text-center shadow-[0_14px_35px_rgba(16,45,61,0.06)]">
@@ -132,6 +124,6 @@ export default function MyQuotesPage() {
           </p>
         </div>
       </section>
-    </div>
+    </ClientPortalLayout>
   );
 }

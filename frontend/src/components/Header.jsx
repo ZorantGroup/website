@@ -29,9 +29,11 @@ const logOutAndLeave = async () => {
 const loginHref = () =>
   AUTH_PAGES.includes(window.location.pathname) ? "/login" : loginUrl();
 
-function AccountMenu({ user }) {
+function AccountMenu({ user, mobile = false }) {
   const [open, setOpen] = useState(false);
   const ref = useRef(null);
+  // Portal users already have navigation below the header, so their avatar menu only needs the site exit.
+  const onClientPortal = ["/client", "/my-quotes", "/profile", "/get-a-quote", "/help-support"].includes(window.location.pathname);
 
   useEffect(() => {
     if (!open) return;
@@ -50,7 +52,7 @@ function AccountMenu({ user }) {
   }, [open]);
 
   return (
-    <div ref={ref} className="relative hidden lg:block">
+    <div ref={ref} className={`relative ${mobile ? "block lg:hidden" : "hidden lg:block"}`}>
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
@@ -82,21 +84,23 @@ function AccountMenu({ user }) {
               Admin Portal <span aria-hidden="true">→</span>
             </a>
           )}
-          {!isAdmin(user) && (
+          {!isAdmin(user) && onClientPortal && (
+            <a
+              role="menuitem"
+              href="/"
+              className="flex items-center justify-between px-4 py-2.5 text-sm font-medium text-[#112B3C] transition hover:bg-[#F8F5EF] hover:text-[#B58A45]"
+            >
+              Visit website <span aria-hidden="true">→</span>
+            </a>
+          )}
+          {!isAdmin(user) && !onClientPortal && (
             <>
               <a
                 role="menuitem"
-                href="/my-quotes"
+                href="/profile"
                 className="flex items-center justify-between px-4 py-2.5 text-sm font-medium text-[#112B3C] transition hover:bg-[#F8F5EF] hover:text-[#B58A45]"
               >
-                My Quotes <span aria-hidden="true">→</span>
-              </a>
-              <a
-                role="menuitem"
-                href="/get-a-quote"
-                className="flex items-center justify-between px-4 py-2.5 text-sm font-medium text-[#112B3C] transition hover:bg-[#F8F5EF] hover:text-[#B58A45]"
-              >
-                New Quote Request <span aria-hidden="true">+</span>
+                Profile &amp; Company <span aria-hidden="true">→</span>
               </a>
             </>
           )}
@@ -121,6 +125,8 @@ export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
   const user = useAuth();
+  // Public marketing links are hidden in the portal; the portal strip/sidebar owns account navigation there.
+  const isClientPortal = ["/client", "/my-quotes", "/profile", "/get-a-quote", "/help-support"].includes(window.location.pathname);
 
   const closeMenu = () => {
     setMenuOpen(false);
@@ -148,6 +154,7 @@ export default function Header() {
               menuOpen ? "flex" : "hidden lg:flex"
             }`}
           >
+            {!isClientPortal && <>
             <a
               href="/about"
               className={linkStyle}
@@ -216,12 +223,14 @@ export default function Header() {
             </div>
 
             <a
-              href="/#contact"
+              href="/contact"
               className={linkStyle}
               onClick={closeMenu}
             >
               Contact
             </a>
+            <a href="/careers" className={linkStyle} onClick={closeMenu}>Careers</a>
+            </>}
 
             {/* MOBILE: language + theme switches */}
             <div className="mt-2 flex items-center justify-between border-t border-gray-100 pt-3 lg:hidden">
@@ -254,9 +263,9 @@ export default function Header() {
                       </a>
                     )}
                     {!isAdmin(user) && (
-                      <a href="/my-quotes" onClick={closeMenu} className={linkStyle}>
-                        My Quotes
-                      </a>
+                      <>
+                        <a href="/profile" onClick={closeMenu} className={linkStyle}>Profile &amp; Company</a>
+                      </>
                     )}
                     <button
                       type="button"
@@ -320,19 +329,23 @@ export default function Header() {
               </div>
             )}
 
-            {/* MOBILE HAMBURGER */}
-            <button
-              type="button"
-              aria-label={menuOpen ? "Close menu" : "Open menu"}
-              aria-expanded={menuOpen}
-              onClick={() => {
-                setMenuOpen(!menuOpen);
-                setServicesOpen(false);
-              }}
-              className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-md text-2xl text-[#112b3c] lg:hidden"
-            >
-              {menuOpen ? "×" : "☰"}
-            </button>
+            {/* MOBILE PORTAL PROFILE / PUBLIC MENU */}
+            {isClientPortal && user ? (
+              <AccountMenu user={user} mobile />
+            ) : (
+              <button
+                type="button"
+                aria-label={menuOpen ? "Close menu" : "Open menu"}
+                aria-expanded={menuOpen}
+                onClick={() => {
+                  setMenuOpen(!menuOpen);
+                  setServicesOpen(false);
+                }}
+                className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-md text-2xl text-[#112b3c] lg:hidden"
+              >
+                {menuOpen ? "×" : "☰"}
+              </button>
+            )}
 
           </div>
         </div>

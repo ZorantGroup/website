@@ -27,3 +27,20 @@ html[lang="bn"] body, .translated-ltr body { font-family: "Noto Sans Bengali", I
   .translated-ltr header > div > div:last-child { gap: .5rem; }
   .translated-ltr header > div > div:last-child a { padding-inline: .75rem; font-size: 13px; }
 }
+/* Keep career details focused and compact on short descriptions. */
+[aria-labelledby="career-details-title"] > div{max-width:36rem!important;padding:1.25rem!important}
+[aria-labelledby="career-details-title"] [id="career-details-title"]{margin-top:.375rem}
+[aria-labelledby="career-details-title"] [id="career-details-title"]+p{margin-top:.375rem}
+[aria-labelledby="career-details-title"]>div>p{margin-top:1rem;line-height:1.6}
+[aria-labelledby="career-details-title"]>div>div:last-child{margin-top:1.25rem;padding-top:1rem}
+input[name="resume"]{cursor:pointer;background:#fbf7ef;border-color:#e7ddcc!important;color:#64748b}
+input[name="resume"]::file-selector-button{cursor:pointer;margin-right:.75rem;border:0;border-radius:.375rem;background:#c79b50;padding:.5rem 1rem;color:#fff;font-weight:600}
+input[name="resume"]:hover::file-selector-button{background:#b38842}
+@media(max-width:640px){li:has(>a[href*="/admin/careers/"])>span:first-child{width:100%;flex:none;min-width:0}}
+@media(max-width:640px){main ul.divide-y>li{margin:12px;border:1px solid #e2e8f0;border-radius:.75rem;padding-left:1rem;padding-right:1rem}main ul.divide-y{padding-top:1px;padding-bottom:1px}}
+form label>span{display:block;margin-bottom:.375rem}
+:focus-visible{outline:2px solid #C79B50;outline-offset:3px}
+main>div[class*="F8F6F1"] .mt-6.grid.gap-5{display:flex;overflow-x:auto;gap:1.25rem;padding-bottom:.75rem;scroll-snap-type:x mandatory;scrollbar-width:thin}
+main>div[class*="F8F6F1"] .mt-6.grid.gap-5>article{flex:0 0 min(82vw,28rem);scroll-snap-align:start;min-height:0}
+main>div[class*="F8F6F1"] .mt-6.grid.gap-5>article>div{padding:1.25rem}
+main>div[class*="F8F6F1"] .mt-6.grid.gap-5>article>div:last-child{padding:.875rem 1.25rem}

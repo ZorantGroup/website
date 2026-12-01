@@ -7,6 +7,8 @@ import AdminLayout from "./AdminLayout";
 import AdminQuoteDetail from "./AdminQuoteDetail";
 import AdminQuotes from "./AdminQuotes";
 import AdminHrms from "./AdminHrms";
+import AdminCareers from "./AdminCareers";
+import AdminCareerApplicants from "./AdminCareerApplicants";
 import { Card, EmptyState } from "./AdminUi";
 import { outlineButton } from "./adminFormat";
 
@@ -53,20 +55,21 @@ export default function AdminApp() {
 
   let page;
   const detail = path.match(/^\/admin\/quotes\/([^/]+)$/);
-  if (detail) {
+  const careerApplicants = path.match(/^\/admin\/careers\/([^/]+)\/applicants$/);
+  if (careerApplicants) {
+    page = <AdminCareerApplicants id={decodeURIComponent(careerApplicants[1])} />;
+  } else if (detail) {
     page = <AdminQuoteDetail id={decodeURIComponent(detail[1])} />;
   } else if (path === "/admin/quotes") {
     page = <AdminQuotes />;
   } else if (path === "/admin/clients") {
     page = <AdminClients />;
+  } else if (path === "/admin/careers") {
+    page = <AdminCareers />;
   } else if (path === "/admin/hrms" || path === "/admin/hrms/overview") {
     page = <AdminHrms section="overview" />;
   } else if (path === "/admin/hrms/employees") {
     page = <AdminHrms section="employees" />;
-  } else if (path === "/admin/hrms/attendance") {
-    page = <AdminHrms section="attendance" />;
-  } else if (path === "/admin/hrms/leaves") {
-    page = <AdminHrms section="leaves" />;
   } else if (path === "/admin/hrms/salaries") {
     page = <AdminHrms section="salaries" />;
   } else if (path === "/admin") {

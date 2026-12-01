@@ -116,9 +116,14 @@ export default function ChatAssistant() {
 
   useEffect(() => {
     if (open) inputRef.current?.focus();
+    const openFromSupportPage = () => setOpen(true);
+    window.addEventListener("zorant-open-chat", openFromSupportPage);
     const onKey = (e) => e.key === "Escape" && setOpen(false);
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("zorant-open-chat", openFromSupportPage);
+      window.removeEventListener("keydown", onKey);
+    };
   }, [open]);
 
   const send = (text) => {

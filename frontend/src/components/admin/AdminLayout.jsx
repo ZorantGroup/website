@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState } from "react";
 import { initials, isHrAdmin, signOut } from "../../lib/auth";
 import { getUnreadCount, subscribeQuotes } from "../../lib/adminApi";
 
@@ -7,10 +7,9 @@ function NavIcon({ name }) {
     dashboard: <><rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" /><rect x="3" y="14" width="7" height="7" rx="1" /><rect x="14" y="14" width="7" height="7" rx="1" /></>,
     quotes: <><path d="M6 3h9l4 4v14H6z" /><path d="M15 3v5h4M9 12h6M9 16h4" /></>,
     clients: <><circle cx="9" cy="8" r="3" /><path d="M3.5 20v-1.5A5.5 5.5 0 0 1 9 13a5.5 5.5 0 0 1 5.5 5.5V20M16 5.5a3 3 0 0 1 0 5.5M17 14a5 5 0 0 1 3.5 4.8V20" /></>,
+    careers: <><path d="M4 7h16v13H4z" /><path d="M9 7V4h6v3M8 12h8M10 16h4" /></>,
     hrms: <><circle cx="9" cy="7" r="3" /><path d="M3.5 19v-1.5A5.5 5.5 0 0 1 9 12a5.5 5.5 0 0 1 5.5 5.5V19M15 4.5a3 3 0 0 1 0 5.8M16.5 13a5.5 5.5 0 0 1 4 5.3V19" /></>,
     employee: <><circle cx="12" cy="8" r="3.5" /><path d="M5 21v-2a7 7 0 0 1 14 0v2" /></>,
-    attendance: <><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M8 3v4M16 3v4M3 10h18M8 15l2.5 2.5L16 13" /></>,
-    leave: <><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M8 3v4M16 3v4M3 10h18M8 16h8" /></>,
     salary: <><rect x="3" y="6" width="18" height="14" rx="2" /><path d="M3 10h18M16 15h2M7 15h5" /></>,
   };
   return (
@@ -24,10 +23,9 @@ const NAV = [
   { href: "/admin", label: "Dashboard", icon: <NavIcon name="dashboard" />, match: (p) => p === "/admin" },
   { href: "/admin/quotes", label: "Quotes", icon: <NavIcon name="quotes" />, match: (p) => p.startsWith("/admin/quotes"), badge: true },
   { href: "/admin/clients", label: "Clients", icon: <NavIcon name="clients" />, match: (p) => p.startsWith("/admin/clients") },
+  { href: "/admin/careers", label: "Careers", icon: <NavIcon name="careers" />, match: (p) => p.startsWith("/admin/careers") },
   { href: "/admin/hrms", label: "HRMS", icon: <NavIcon name="hrms" />, match: (p) => p === "/admin/hrms" || p === "/admin/hrms/overview" },
   { href: "/admin/hrms/employees", label: "Employees", icon: <NavIcon name="employee" />, match: (p) => p.startsWith("/admin/hrms/employees"), child: true },
-  { href: "/admin/hrms/attendance", label: "Attendance", icon: <NavIcon name="attendance" />, match: (p) => p.startsWith("/admin/hrms/attendance"), child: true },
-  { href: "/admin/hrms/leaves", label: "Leave", icon: <NavIcon name="leave" />, match: (p) => p.startsWith("/admin/hrms/leaves"), child: true },
   { href: "/admin/hrms/salaries", label: "Salary", icon: <NavIcon name="salary" />, match: (p) => p.startsWith("/admin/hrms/salaries"), child: true },
 ];
 
@@ -146,9 +144,21 @@ function UserMenu({ user }) {
 
 export default function AdminLayout({ user, children }) {
   const path = window.location.pathname.replace(/\/+$/, "") || "/";
-  const unread = useSyncExternalStore(subscribeQuotes, getUnreadCount, () => 0);
+  const [unread, setUnread] = useState(0);
   const [drawer, setDrawer] = useState(false);
   const [search, setSearch] = useState(() => new URLSearchParams(window.location.search).get("search") || "");
+
+  useEffect(() => {
+    // The API call is asynchronous, so keep its result in state instead of using it as a store snapshot.
+    let active = true;
+    const refreshUnread = () => Promise.resolve(getUnreadCount()).then((count) => active && setUnread(count)).catch(() => {});
+    refreshUnread();
+    const unsubscribe = subscribeQuotes(refreshUnread);
+    return () => {
+      active = false;
+      unsubscribe();
+    };
+  }, []);
 
   useEffect(() => {
     if (!drawer) return;

@@ -1,12 +1,15 @@
 import { services } from "../data/content";
 import { Arrow } from "./Brand";
 import { ServiceIcon } from "./Services";
+import { getCurrentUser, loginUrl } from "../lib/auth";
 import "./home.css";
 
 const serviceLink = (title) =>
   title === "Hosting Services"
     ? "/hosting-services"
     : `/get-a-quote?service=${encodeURIComponent(title)}`;
+
+const quoteEntry = () => getCurrentUser() ? "/get-a-quote" : loginUrl("/get-a-quote", "&reason=quote");
 
 export default function Hero() {
 
@@ -72,7 +75,7 @@ export function SuiteBand() {
             marketing with one team. One point of contact, one plan, from first
             conversation to launch and support.
           </p>
-          <a className="button zh-band-button" href="/get-a-quote">
+          <a className="button zh-band-button" href={quoteEntry()}>
             Start your project <Arrow />
           </a>
         </div>

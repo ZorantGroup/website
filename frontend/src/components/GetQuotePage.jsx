@@ -1,8 +1,9 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { services as serviceData } from "../data/content";
-import { getCurrentUser, loginUrl, saveQuote, signOut } from "../lib/auth";
+import { getCurrentUser, loginUrl, saveQuote } from "../lib/auth";
 import useAuth from "../lib/useAuth";
 import ScrollReveal from "./ScrollReveal";
+import ClientPortalLayout from "./auth/ClientPortalLayout";
 
 // Unsent form is kept here while the visitor logs in / signs up.
 const DRAFT_KEY = "zorant_quote_draft";
@@ -97,6 +98,12 @@ export default function GetQuotePage() {
   const [saveError, setSaveError] = useState("");
   const user = useAuth();
 
+  useEffect(() => {
+    if (!user) window.location.replace(loginUrl("/get-a-quote", "&reason=quote"));
+  }, [user]);
+
+  if (!user) return null;
+
   const updateField = ({ target: { name, value } }) => {
     setForm((current) => ({ ...current, [name]: value }));
     if (errors[name]) setErrors((current) => ({ ...current, [name]: undefined }));
@@ -153,14 +160,9 @@ export default function GetQuotePage() {
     setSubmitted(entry);
   };
 
-  const handleLogout = async () => {
-    await signOut();
-    setForm((current) => ({ ...current, name: "", email: "" }));
-  };
-
-  return (
-    <div className="bg-white text-[#112B3C]">
-      <section className="relative flex min-h-[230px] items-center overflow-hidden bg-[#112B3C] sm:min-h-[260px]">
+  const content = (
+    <div className={`${user ? "bg-transparent" : "bg-white"} text-[#112B3C]`}>
+      {!user && <section className="relative flex min-h-[230px] items-center overflow-hidden bg-[#112B3C] sm:min-h-[260px]">
         <div className="absolute inset-0 bg-gradient-to-r from-[#0B2635] via-[#112B3C]/95 to-[#173D50]" />
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_85%_20%,rgba(199,155,80,0.22),transparent_34%)]" />
         <ScrollReveal className="relative mx-auto w-full max-w-[1480px] px-6 py-10 lg:px-4">
@@ -178,11 +180,11 @@ export default function GetQuotePage() {
             <span aria-current="page">Get a Quote</span>
           </nav>
         </ScrollReveal>
-      </section>
+      </section>}
 
-      <section className="px-5 py-12 sm:px-6 md:py-16">
-        <div className="mx-auto grid max-w-[1480px] gap-10 lg:grid-cols-[0.72fr_1.28fr] lg:gap-16">
-          <ScrollReveal>
+      <section className={`${user ? "px-0 py-5 sm:px-2 md:py-7" : "px-5 py-12 sm:px-6 md:py-16"}`}>
+        <div className={`mx-auto grid gap-8 ${user ? "max-w-4xl" : "max-w-[1480px] lg:grid-cols-[0.72fr_1.28fr] lg:gap-16"}`}>
+          <ScrollReveal className={user ? "hidden" : ""}>
             <span className="text-xs font-bold uppercase tracking-[2px] text-[#B58A45]">Project Enquiry</span>
             <h2 className="mt-3 text-3xl font-bold leading-tight tracking-tight sm:text-4xl">Tell us about your requirements.</h2>
             <p className="mt-4 text-sm leading-7 text-slate-600">
@@ -196,7 +198,7 @@ export default function GetQuotePage() {
             </div>
           </ScrollReveal>
 
-          <ScrollReveal delay={100}>
+          <ScrollReveal delay={100} className={user ? "w-full" : ""}>
             {submitted ? (
               <div role="status" className={cardClass}>
                 <span className="inline-flex items-center gap-2 rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">
@@ -219,18 +221,16 @@ export default function GetQuotePage() {
                 </div>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} noValidate className={cardClass}>
-                {/* ACCOUNT STATUS */}
-                {user ? (
-                  <div className="mb-5 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-sm">
-                    <span className="text-slate-600">
-                      Signed in as <strong className="text-[#112B3C]">{user.name}</strong>
-                    </span>
-                    <button type="button" onClick={handleLogout} className="text-xs font-semibold text-[#B58A45] hover:underline">
-                      Not you? Log out
-                    </button>
+              <form onSubmit={handleSubmit} noValidate className={`${cardClass} ${user ? "bg-white p-5 shadow-[0_12px_30px_rgba(16,45,61,0.05)] sm:p-8" : ""}`}>
+                {user && (
+                  <div className="mb-6 border-b border-slate-100 pb-5">
+                    <span className="text-xs font-bold uppercase tracking-[2px] text-[#B58A45]">Project enquiry</span>
+                    <h2 className="mt-2 font-heading text-2xl font-bold text-[#112B3C] sm:text-3xl">Tell us about your project</h2>
+                    <p className="mt-2 text-sm leading-6 text-slate-600">Share a few details and our team will review your request.</p>
                   </div>
-                ) : (
+                )}
+                {/* ACCOUNT STATUS */}
+                {!user && (
                   <div className="mb-5 flex flex-col gap-3 rounded-lg border border-[#E8DCC8] bg-[#FAF6EE] px-4 py-3 text-sm text-[#6B5432] sm:flex-row sm:items-center sm:justify-between">
                     <span>
                       <strong className="font-semibold text-[#112B3C]">Account required.</strong> You can fill this in now and log in when you submit.
@@ -242,6 +242,7 @@ export default function GetQuotePage() {
                   </div>
                 )}
 
+                {user && <p className="mb-4 text-sm font-bold text-[#112B3C]">Your details</p>}
                 <div className="grid gap-5 sm:grid-cols-2">
                   <Field label="Name" name="name" required error={errors.name}>
                     <input {...fieldProps("name")} required autoComplete="name" placeholder="Your name" />
@@ -283,7 +284,7 @@ export default function GetQuotePage() {
                 {saveError && (
                   <p role="alert" className="mt-5 rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{saveError}</p>
                 )}
-                <div className="mt-6 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
+                <div className="mt-6 flex flex-col items-start justify-between gap-4 border-t border-slate-100 pt-5 sm:flex-row sm:items-center">
                   <p className="max-w-sm text-xs leading-5 text-slate-500">
                     <span className="text-[#B58A45]">*</span> Required fields.{" "}
                     {user ? `Your request is saved to My Quotes and a pre-filled email to ${EMAIL} opens.` : "You'll be asked to log in or sign up. Your details are kept."}
@@ -299,4 +300,15 @@ export default function GetQuotePage() {
       </section>
     </div>
   );
+
+  return user ? (
+    <ClientPortalLayout
+      eyebrow="Client portal"
+      title="New Quote Request"
+      contentClassName="max-w-4xl mx-auto"
+      action={<a href="/my-quotes" className="self-end mb-0.5 inline-flex min-h-11 items-center rounded-md border border-[#112B3C] px-5 text-sm font-semibold text-[#112B3C] transition hover:bg-[#112B3C] hover:text-white">View My Quotes</a>}
+    >
+      {content}
+    </ClientPortalLayout>
+  ) : content;
 }

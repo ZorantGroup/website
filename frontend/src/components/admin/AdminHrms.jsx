@@ -65,14 +65,11 @@ function Overview() {
   if (error) return <ErrorBox>{error}</ErrorBox>; if (!data) return <Spinner label="Loading HRMS overview…" />;
   const tiles = [
     ["Total employees", data.totalEmployees, "Active team members", "/admin/hrms/employees"],
-    ["Today's attendance", data.attendanceCount, "Present and half-day", "/admin/hrms/attendance"],
-    ["Employees on leave", data.onLeave, "Approved leave today", "/admin/hrms/leaves"],
     ["Monthly salary", money(data.monthlySalary), "Current month summary", "/admin/hrms/salaries"],
   ];
   return <div className="space-y-5"><PageHeader eyebrow="Human resources" title="HRMS Overview" />
-    <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">{tiles.map(([label, value, hint, href]) => <a key={label} href={href} className="rounded-xl border border-slate-200 bg-white p-4 transition hover:border-[#C79B50] hover:shadow-[0_10px_25px_rgba(16,45,61,0.06)]"><p className="text-xs font-bold uppercase tracking-[1.5px] text-slate-500">{label}</p><p className="mt-2 font-heading text-2xl font-bold text-[#112B3C]">{value}</p><p className="mt-1 text-xs text-slate-400">{hint}</p></a>)}</div>
-    <div className="grid gap-5 lg:grid-cols-2"><Card><div className="border-b border-slate-100 px-5 py-3"><h2 className="text-sm font-bold uppercase tracking-[1.5px]">Today's attendance</h2></div><ul className="divide-y divide-slate-100">{data.attendance.map((a) => <li key={a.id} className="flex items-center justify-between gap-3 px-5 py-3 text-sm"><span className="truncate font-semibold">{employeeName(data.active, a.employeeId)}</span><Badge>{a.status}</Badge></li>)}</ul></Card>
-      <Card><div className="border-b border-slate-100 px-5 py-3"><h2 className="text-sm font-bold uppercase tracking-[1.5px]">Recent leave requests</h2></div><ul className="divide-y divide-slate-100">{data.recentLeaves.map((l) => <li key={l.id} className="flex items-center justify-between gap-3 px-5 py-3"><div className="min-w-0"><p className="truncate text-sm font-semibold">{employeeName(data.active, l.employeeId)}</p><p className="text-xs text-slate-500">{l.type} · {formatDate(l.startDate)}</p></div><Badge>{l.status}</Badge></li>)}</ul></Card></div>
+    <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">{tiles.map(([label, value, hint, href]) => <a key={label} href={href} className="rounded-xl border border-slate-200 bg-white p-4 transition hover:border-[#C79B50] hover:shadow-[0_10px_25px_rgba(16,45,61,0.06)]"><p className="text-xs font-bold uppercase tracking-[1.5px] text-slate-500">{label}</p><p className="mt-2 font-heading text-2xl font-bold text-[#112B3C]">{value}</p><p className="mt-1 text-xs text-slate-400">{hint}</p></a>)}</div>
+    <Card><div className="border-b border-slate-100 px-5 py-3"><h2 className="text-sm font-bold uppercase tracking-[1.5px]">HRMS access</h2></div><p className="px-5 py-4 text-sm text-slate-600">Manage employee profiles and salary records from the HRMS navigation.</p></Card>
   </div>;
 }
 

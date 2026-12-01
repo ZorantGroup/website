@@ -36,19 +36,31 @@ import SignupPage from "./components/auth/SignupPage";
 import MyQuotesPage from "./components/auth/MyQuotesPage";
 import ForgotPasswordPage from "./components/auth/ForgotPasswordPage";
 import ResetPasswordPage from "./components/auth/ResetPasswordPage";
+import ProfilePage from "./components/auth/ProfilePage";
+import ClientOverviewPage from "./components/auth/ClientOverviewPage";
+import HelpSupportPage from "./components/auth/HelpSupportPage";
+import ContactPage from "./components/ContactPage";
+import CareersPage from "./components/CareersPage";
+import HomeCareers from "./components/HomeCareers";
 
 // Admin portal is loaded only when an /admin URL is opened.
 const AdminApp = lazy(() => import("./components/admin/AdminApp"));
+
+function AdminLoading() {
+  return <div className="flex min-h-screen items-center justify-center bg-[#F7F8F9] p-6" role="status" aria-live="polite"><div className="rounded-xl border border-slate-200 bg-white px-6 py-5 text-center shadow-sm"><span className="mx-auto block h-7 w-7 animate-spin rounded-full border-2 border-[#C79B50] border-t-transparent" aria-hidden="true" /><p className="mt-3 text-sm font-semibold text-[#112B3C]">Loading admin portal…</p></div></div>;
+}
+
 
 function App() {
   const path = window.location.pathname;
   // This small path router keeps the site dependency-free and supports direct page refreshes.
   const isAuthPage = ["/login", "/signup", "/forgot-password", "/reset-password"].includes(path);
+  const isClientPortalPage = ["/client", "/my-quotes", "/profile", "/get-a-quote", "/help-support"].includes(path);
 
   // Admin portal has its own layout (no public header/footer).
   if (path === "/admin" || path.startsWith("/admin/")) {
     return (
-      <Suspense fallback={null}>
+      <Suspense fallback={<AdminLoading />}>
         <AdminApp />
       </Suspense>
     );
@@ -72,6 +84,16 @@ function App() {
     pageContent = <ResetPasswordPage />;
   } else if (path === "/my-quotes") {
     pageContent = <MyQuotesPage />;
+  } else if (path === "/profile") {
+    pageContent = <ProfilePage />;
+  } else if (path === "/client") {
+    pageContent = <ClientOverviewPage />;
+  } else if (path === "/help-support") {
+    pageContent = <HelpSupportPage />;
+  } else if (path === "/contact") {
+    pageContent = <ContactPage />;
+  } else if (path === "/careers") {
+    pageContent = <CareersPage />;
   } else {
     pageContent = (
       <>
@@ -80,6 +102,7 @@ function App() {
         <Services />
         <SuiteBand />
         <WorkProcess />
+        <HomeCareers />
         <ContactCTA />
       </>
     );
@@ -89,7 +112,7 @@ function App() {
     <>
       <Header />
       <main>{pageContent}</main>
-      {!isAuthPage && <Footer />}
+      {!isAuthPage && !isClientPortalPage && <Footer />}
       <ChatAssistant />
     </>
   );

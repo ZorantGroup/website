@@ -344,40 +344,6 @@ import {
   FaBolt,
 } from "react-icons/fa";
 
-// SERVICES
-const services = [
-  {
-    number: "01",
-    title: "ERP Solutions",
-    description: "Simplifying business operations.",
-  },
-  {
-    number: "02",
-    title: "E-commerce Solutions",
-    description: "Building digital storefronts.",
-  },
-  {
-    number: "03",
-    title: "School Management Systems",
-    description: "Streamlining education management.",
-  },
-  {
-    number: "04",
-    title: "Digital Marketing",
-    description: "Strengthening your digital presence.",
-  },
-  {
-    number: "05",
-    title: "Web Design & Development",
-    description: "Creating modern web experiences.",
-  },
-  {
-    number: "06",
-    title: "Hosting Services",
-    description: "Supporting website deployment.",
-  },
-];
-
 // TEMPORARY DEMO TEAM
 const team = [
   {

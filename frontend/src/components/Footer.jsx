@@ -21,7 +21,8 @@ const footerLinks = [
   { name: "Home", href: "/#home" },
   { name: "About Us", href: "/about" },
   { name: "Our Services", href: "/#services" },
-  { name: "Contact Us", href: "/#contact" },
+  { name: "Contact Us", href: "/contact" },
+  { name: "Careers", href: "/careers" },
 ];
 
 const MAP_QUERY = encodeURIComponent("32/3/J Gariahat Road, Kolkata 700031");

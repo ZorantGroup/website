@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { isAdmin, safeNext, signIn } from "../../lib/auth";
 import useAuth from "../../lib/useAuth";
 import AuthLayout from "./AuthLayout";
@@ -6,18 +6,24 @@ import { FormError, PasswordField, QuoteNotice, SubmitButton, TextField } from "
 
 const params = () => new URLSearchParams(window.location.search);
 
+// Temporary demo accounts for frontend testing until the real backend accounts are ready.
+const DEMO_ACCOUNTS = [
+  { label: "Client demo", email: "demo@zorantgroup.com", password: "Demo@123" },
+  { label: "Admin demo", email: "admin@zorantgroup.com", password: "Admin@123" },
+];
+
 export default function LoginPage() {
   const user = useAuth();
   const requestedNext = params().get("next");
   const fromQuote = params().get("reason") === "quote";
-  const nextFor = (account) => isAdmin(account) ? "/admin" : safeNext(requestedNext, "/my-quotes");
+  const nextFor = useCallback((account) => isAdmin(account) ? "/admin" : safeNext(requestedNext, "/my-quotes"), [requestedNext]);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [errors, setErrors] = useState({});
   const [formError, setFormError] = useState("");
   const [loading, setLoading] = useState(false);
 
-  useEffect(() => { if (user) window.location.replace(nextFor(user)); }, [user]);
+  useEffect(() => { if (user) window.location.replace(nextFor(user)); }, [user, nextFor]);
 
   const handleSubmit = async (event) => {
     event.preventDefault();
@@ -29,6 +35,13 @@ export default function LoginPage() {
     setLoading(true);
     try { const account = await signIn({ email, password }); window.location.href = nextFor(account); }
     catch (error) { setFormError(error.message); setLoading(false); }
+  };
+
+  const fillDemo = (account) => {
+    setEmail(account.email);
+    setPassword(account.password);
+    setErrors({});
+    setFormError("");
   };
 
   return (
@@ -43,6 +56,16 @@ export default function LoginPage() {
         </div>
         <SubmitButton loading={loading} loadingText="Logging in…">Log in</SubmitButton>
       </form>
+      <div className="mt-4 rounded-lg border border-dashed border-[#C79B50]/60 bg-[#FAF6EE]/60 px-3 py-3">
+        <p className="text-xs font-bold uppercase tracking-[1.5px] text-[#B58A45]">Demo login</p>
+        <div className="mt-2 flex flex-wrap gap-2">
+          {DEMO_ACCOUNTS.map((account) => (
+            <button key={account.email} type="button" onClick={() => fillDemo(account)} className="rounded-full border border-[#C79B50] px-3 py-1 text-xs font-bold text-[#112B3C] transition hover:bg-[#C79B50] hover:text-white">
+              {account.label}
+            </button>
+          ))}
+        </div>
+      </div>
     </AuthLayout>
   );
 }

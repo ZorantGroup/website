@@ -9,11 +9,11 @@ const readError = async (response) => {
   const result = new Error(message);
   result.status = response.status;
   result.fields = error?.fields || {};
+  result.code = error?.code || "";
   return result;
 };
 
 export async function request(method, path, body, retried = false) {
-  // Send the user's login cookie with every request. Write requests also need a CSRF token.
   const options = { method, credentials: "same-origin", headers: { Accept: "application/json" } };
   if (body !== undefined) {
     options.headers["Content-Type"] = "application/json";
@@ -23,7 +23,6 @@ export async function request(method, path, body, retried = false) {
 
   const response = await fetch(`${API_BASE}${path}`, options);
   if (response.status === 403 && !retried && method !== "GET") {
-    // If the token expired, get a new one and try the request once more.
     await refreshCsrf();
     return request(method, path, body, true);
   }
@@ -35,7 +34,6 @@ export async function request(method, path, body, retried = false) {
 }
 
 export async function refreshCsrf() {
-  // This endpoint tells us who is logged in and gives us the token needed for saving data.
   const payload = await request("GET", "/auth/me");
   csrfToken = payload?.csrfToken || csrfToken;
   return payload;

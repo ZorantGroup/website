@@ -1,0 +1,9 @@
+{% autoescape off %}Hi {{ name }},
+
+We have received your quote request for {{ service }}. Your request ID is {{ quote_id }}.
+
+Our team will review it and get back to you, usually within one working day. You can follow its status and our replies on your My Quotes page:
+{{ site_url }}/my-quotes
+
+Questions? Write to {{ support_email }} or call {{ support_phone }}.
+{% endautoescape %}

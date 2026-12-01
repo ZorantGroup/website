@@ -20,7 +20,6 @@ export function subscribe(callback) {
 }
 
 export function bootstrapAuth() {
-  // Check the saved login before showing the app, so private pages do not flash briefly.
   if (!authPromise) {
     authPromise = request("GET", "/auth/me")
       .then((payload) => { currentUser = payload?.user || null; authReady = true; emitChange(); return currentUser; })
@@ -31,11 +30,25 @@ export function bootstrapAuth() {
 
 export const isAuthReady = () => authReady;
 
+// Returns { verificationRequired: true, email } — the account opens only after
+// the emailed 6-digit code is confirmed with verifyEmail().
 export async function signUp({ name, email, password }) {
-  const payload = await request("POST", "/auth/signup", { name: name.trim(), email: normalizeEmail(email), password });
-  currentUser = payload?.user || payload;
+  return request("POST", "/auth/signup", { name: name.trim(), email: normalizeEmail(email), password });
+}
+
+export async function verifyEmail({ email, code }) {
+  const payload = await request("POST", "/auth/verify-email", { email: normalizeEmail(email), code });
+  currentUser = payload?.user || null;
   emitChange();
   return currentUser;
+}
+
+export async function resendCode(email) {
+  return request("POST", "/auth/resend-code", { email: normalizeEmail(email) });
+}
+
+export function verifyUrl(email, next = "/my-quotes") {
+  return `/verify-email?email=${encodeURIComponent(normalizeEmail(email))}&next=${encodeURIComponent(next)}`;
 }
 
 export async function signIn({ email, password }) {
@@ -61,7 +74,6 @@ export async function getMyQuotes() {
 }
 
 export function safeNext(value, fallback = "/") {
-  // Only accept paths inside this website after login. This blocks unsafe external redirects.
   return value && value.startsWith("/") && !value.startsWith("//") ? value : fallback;
 }
 

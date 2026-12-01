@@ -8,7 +8,6 @@ import ScrollReveal from "./ScrollReveal";
 const DRAFT_KEY = "zorant_quote_draft";
 
 const readDraft = () => {
-  // Keep the form details while the visitor goes to login or signup.
   try {
     return JSON.parse(sessionStorage.getItem(DRAFT_KEY)) || null;
   } catch {
@@ -58,7 +57,6 @@ const getInitialForm = () => {
 };
 
 const validate = (form) => {
-  // Show quick errors here; the backend checks these fields again before saving.
   const errors = {};
   if (!form.name.trim()) errors.name = "Please enter your name.";
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) errors.email = "Please enter a valid email address.";
@@ -205,8 +203,8 @@ export default function GetQuotePage() {
                 </span>
                 <h3 className="mt-3 text-2xl font-bold">Thanks, your request is in My Quotes</h3>
                 <p className="mt-3 text-sm leading-7 text-slate-600">
-                  Your email app should also have opened with the details filled in. Press <strong>Send</strong> there so our team receives it.
-                  If nothing opened, email us at <a href={`mailto:${EMAIL}`} className={linkClass}>{EMAIL}</a> or call{" "}
+                  Our team has been notified and a confirmation is on its way to your email.
+                  Questions? Email us at <a href={`mailto:${EMAIL}`} className={linkClass}>{EMAIL}</a> or call{" "}
                   <a href={PHONE_HREF} className={linkClass}>{PHONE}</a>.
                 </p>
                 <div className="mt-6 flex flex-wrap gap-3">

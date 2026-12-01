@@ -36,14 +36,14 @@ import SignupPage from "./components/auth/SignupPage";
 import MyQuotesPage from "./components/auth/MyQuotesPage";
 import ForgotPasswordPage from "./components/auth/ForgotPasswordPage";
 import ResetPasswordPage from "./components/auth/ResetPasswordPage";
+import VerifyEmailPage from "./components/auth/VerifyEmailPage";
 
 // Admin portal is loaded only when an /admin URL is opened.
 const AdminApp = lazy(() => import("./components/admin/AdminApp"));
 
 function App() {
   const path = window.location.pathname;
-  // This small path router keeps the site dependency-free and supports direct page refreshes.
-  const isAuthPage = ["/login", "/signup", "/forgot-password", "/reset-password"].includes(path);
+  const isAuthPage = ["/login", "/signup", "/verify-email", "/forgot-password", "/reset-password"].includes(path);
 
   // Admin portal has its own layout (no public header/footer).
   if (path === "/admin" || path.startsWith("/admin/")) {
@@ -66,6 +66,8 @@ function App() {
     pageContent = <LoginPage />;
   } else if (path === "/signup") {
     pageContent = <SignupPage />;
+  } else if (path === "/verify-email") {
+    pageContent = <VerifyEmailPage />;
   } else if (path === "/forgot-password") {
     pageContent = <ForgotPasswordPage />;
   } else if (path === "/reset-password") {

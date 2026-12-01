@@ -1,0 +1,10 @@
+{% autoescape off %}Hi {{ name }},
+
+Our team has replied to your quote request {{ quote_id }} ({{ service }}):
+
+{{ reply_text }}
+
+View your quotes: {{ site_url }}/my-quotes
+
+Questions? Write to {{ support_email }} or call {{ support_phone }}.
+{% endautoescape %}

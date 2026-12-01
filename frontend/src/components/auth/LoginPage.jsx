@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { isAdmin, safeNext, signIn } from "../../lib/auth";
+import { isAdmin, safeNext, signIn, verifyUrl } from "../../lib/auth";
 import useAuth from "../../lib/useAuth";
 import AuthLayout from "./AuthLayout";
 import { FormError, PasswordField, QuoteNotice, SubmitButton, TextField } from "./AuthFields";
@@ -28,7 +28,10 @@ export default function LoginPage() {
     if (Object.keys(found).length) return;
     setLoading(true);
     try { const account = await signIn({ email, password }); window.location.href = nextFor(account); }
-    catch (error) { setFormError(error.message); setLoading(false); }
+    catch (error) {
+      if (error.code === "email_not_verified") { window.location.href = verifyUrl(email, safeNext(requestedNext, "/my-quotes")); return; }
+      setFormError(error.message); setLoading(false);
+    }
   };
 
   return (

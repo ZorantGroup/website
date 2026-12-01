@@ -1,0 +1,6 @@
+{% extends "emails/base.html" %}
+{% block content %}
+<p>Hi {{ name }},</p>
+<p>The status of your quote request <strong>{{ quote_id }}</strong> ({{ service }}) is now <strong>{{ status }}</strong>.</p>
+<p><a href="{{ site_url }}/my-quotes" style="display:inline-block;padding:10px 18px;background:#c6984f;color:#ffffff;border-radius:4px;text-decoration:none;">View my quotes</a></p>
+{% endblock %}

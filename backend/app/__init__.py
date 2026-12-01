@@ -1,1 +1,0 @@
-"""Zorant backend application package."""

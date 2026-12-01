@@ -1,0 +1,8 @@
+{% autoescape off %}Hi {{ name }},
+
+Your Zorant verification code is: {{ code }}
+
+Enter it on the website to verify your email address. The code expires in {{ minutes }} minutes.
+
+If you didn't sign up for Zorant, you can ignore this email.
+{% endautoescape %}

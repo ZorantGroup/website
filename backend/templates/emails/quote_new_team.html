@@ -1,0 +1,14 @@
+{% extends "emails/base.html" %}
+{% block content %}
+<p><strong>New quote request {{ quote_id }}</strong></p>
+<table role="presentation" cellpadding="4" cellspacing="0" style="font-size:14px;">
+  <tr><td style="color:#68727f;">Service</td><td>{{ service }}</td></tr>
+  <tr><td style="color:#68727f;">Name</td><td>{{ name }}</td></tr>
+  <tr><td style="color:#68727f;">Email</td><td>{{ email }}</td></tr>
+  <tr><td style="color:#68727f;">Phone</td><td>{{ phone }}</td></tr>
+  <tr><td style="color:#68727f;">Company</td><td>{{ company|default:"Not provided" }}</td></tr>
+  <tr><td style="color:#68727f;">Budget</td><td>{{ budget|default:"Not provided" }}</td></tr>
+</table>
+<p style="white-space:pre-line;">{{ description }}</p>
+<p><a href="{{ site_url }}/admin/quotes/{{ quote_id }}" style="color:#a57733;">Open in the admin portal</a></p>
+{% endblock %}

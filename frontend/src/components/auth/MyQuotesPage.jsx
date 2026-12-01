@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { getMyQuotes, isAdmin, loginUrl } from "../../lib/auth";
 import useAuth from "../../lib/useAuth";
 import ScrollReveal from "../ScrollReveal";
@@ -10,15 +10,17 @@ const formatDate = (iso) =>
 
 export default function MyQuotesPage() {
   const user = useAuth();
+  const [quotes, setQuotes] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
   useEffect(() => {
     if (!user) window.location.replace(loginUrl("/my-quotes"));
     else if (isAdmin(user)) window.location.replace("/admin");
+    if (user && !isAdmin(user)) getMyQuotes().then(setQuotes).catch((e) => setError(e.message)).finally(() => setLoading(false));
   }, [user]);
 
   if (!user || isAdmin(user)) return null;
-
-  const quotes = getMyQuotes();
 
   return (
     <div className="bg-[#F8F6F1] text-[#112B3C]">
@@ -40,7 +42,7 @@ export default function MyQuotesPage() {
             </div>
           </div>
 
-          {quotes.length === 0 ? (
+          {loading ? <p className="mt-6 rounded-xl border border-slate-200 bg-white p-6 text-sm text-slate-500">Loading your quote requests…</p> : error ? <p className="mt-6 rounded-xl border border-rose-200 bg-rose-50 p-6 text-sm text-rose-700">{error}</p> : quotes.length === 0 ? (
             <ScrollReveal className="mt-6 flex flex-col items-center rounded-xl border border-slate-200 bg-white px-6 py-9 text-center shadow-[0_14px_35px_rgba(16,45,61,0.06)]">
               <span className="flex h-14 w-14 items-center justify-center rounded-lg bg-[#C79B50]/10 text-[#B67F34]">
                 <svg viewBox="0 0 24 24" className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -125,7 +127,7 @@ export default function MyQuotesPage() {
           </div>
 
           <p className="mt-6 text-center text-xs text-slate-400">
-            Demo mode: requests are stored only in this browser.
+            We also email you when our team replies or your request status changes.
           </p>
         </div>
       </section>

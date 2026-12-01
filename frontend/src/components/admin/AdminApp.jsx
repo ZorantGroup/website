@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { isAdmin, loginUrl, signOut } from "../../lib/auth";
+import { isAdmin, isHrAdmin, loginUrl, signOut } from "../../lib/auth";
 import useAuth from "../../lib/useAuth";
 import AdminClients from "./AdminClients";
 import AdminDashboard from "./AdminDashboard";
@@ -43,6 +43,11 @@ export default function AdminApp() {
         </Card>
       </div>
     );
+  }
+
+  if (path === "/admin/hrms/salaries" && !isHrAdmin(user)) {
+    window.location.replace("/admin/hrms");
+    return null;
   }
 
   let page;

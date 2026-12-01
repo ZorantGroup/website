@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { initials, signOut } from "../../lib/auth";
+import { initials, isHrAdmin, signOut } from "../../lib/auth";
 import { getUnreadCount, subscribeQuotes } from "../../lib/adminApi";
 
 function NavIcon({ name }) {
@@ -36,7 +36,7 @@ const logOut = async () => {
   window.location.href = "/login?next=%2Fadmin";
 };
 
-function SidebarContent({ path, unread, onNavigate }) {
+function SidebarContent({ path, unread, onNavigate, user }) {
   return (
     <>
       <a href="/admin" className="flex items-center gap-3 px-5 py-4" onClick={onNavigate}>
@@ -52,7 +52,7 @@ function SidebarContent({ path, unread, onNavigate }) {
       </a>
 
       <nav aria-label="Admin" className="mt-2 flex-1 space-y-1 px-3">
-        {NAV.map((item) => {
+        {NAV.filter((item) => isHrAdmin(user) || !item.href.includes("/salaries")).map((item) => {
           const active = item.match(path);
           return (
             <a
@@ -171,7 +171,7 @@ export default function AdminLayout({ user, children }) {
     <div className="min-h-screen bg-[#F7F8F9] text-[#112B3C]">
       {/* DESKTOP SIDEBAR */}
       <aside className="fixed inset-y-0 left-0 z-20 hidden w-60 flex-col bg-gradient-to-b from-[#0E3041] to-[#0B2635] lg:flex">
-        <SidebarContent path={path} unread={unread} />
+        <SidebarContent path={path} unread={unread} user={user} />
       </aside>
 
       {/* MOBILE DRAWER */}
@@ -179,7 +179,7 @@ export default function AdminLayout({ user, children }) {
         <div className="fixed inset-0 z-40 lg:hidden">
           <button type="button" aria-label="Close menu" className="absolute inset-0 bg-black/40" onClick={() => setDrawer(false)} />
           <aside className="relative flex h-full w-64 flex-col bg-gradient-to-b from-[#0E3041] to-[#0B2635] shadow-xl">
-            <SidebarContent path={path} unread={unread} onNavigate={() => setDrawer(false)} />
+            <SidebarContent path={path} unread={unread} user={user} onNavigate={() => setDrawer(false)} />
           </aside>
         </div>
       )}

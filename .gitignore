@@ -30,3 +30,12 @@ dist/
 .env
 .venv/
 __pycache__/
+.claude/
+
+# Backend secrets, local databases and build output
+.env.local
+.secret_key
+*.sqlite3
+logs/
+staticfiles/
+deploy/

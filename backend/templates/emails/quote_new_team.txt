@@ -1,0 +1,14 @@
+{% autoescape off %}New quote request {{ quote_id }}
+
+Service: {{ service }}
+Name: {{ name }}
+Email: {{ email }}
+Phone: {{ phone }}
+Company: {{ company|default:"Not provided" }}
+Budget: {{ budget|default:"Not provided" }}
+
+Project description:
+{{ description }}
+
+Open in the admin portal: {{ site_url }}/admin/quotes/{{ quote_id }}
+{% endautoescape %}

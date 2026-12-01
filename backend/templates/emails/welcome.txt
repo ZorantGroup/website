@@ -1,0 +1,10 @@
+{% autoescape off %}Hi {{ name }},
+
+Your Zorant account is ready. You can now request quotes and follow their progress, including replies from our team, on your My Quotes page.
+
+Log in: {{ site_url }}/login
+
+Thank you for choosing Zorant.
+
+Questions? Write to {{ support_email }} or call {{ support_phone }}.
+{% endautoescape %}

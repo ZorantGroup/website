@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { safeNext, signUp } from "../../lib/auth";
+import { safeNext, signUp, verifyUrl } from "../../lib/auth";
 import useAuth from "../../lib/useAuth";
 import AuthLayout from "./AuthLayout";
 import { FormError, PasswordField, QuoteNotice, SubmitButton, TextField } from "./AuthFields";
@@ -49,8 +49,8 @@ export default function SignupPage() {
 
     setLoading(true);
     try {
-      await signUp(form);
-      window.location.href = next;
+      const result = await signUp(form);
+      window.location.href = verifyUrl(result?.email || form.email, next);
     } catch (error) {
       setFormError(error.message);
       setLoading(false);
@@ -126,9 +126,6 @@ export default function SignupPage() {
           Create account
         </SubmitButton>
 
-        <p className="text-center text-xs leading-5 text-slate-500">
-          Demo mode: accounts are saved only in this browser.
-        </p>
       </form>
     </AuthLayout>
   );

@@ -14,17 +14,18 @@ function setLanguage(language) {
   window.location.reload();
 }
 
+const languages = [["en", "English"], ["hi", "हिन्दी"], ["bn", "বাংলা"]];
+
 export default function LanguageToggle({ className = "" }) {
   const language = getLanguage();
+  const current = languages.find(([code]) => code === language)?.[1] || "English";
   return (
-    <label translate="no" className={`notranslate relative flex h-9 w-[112px] shrink-0 items-center whitespace-nowrap rounded-full border border-slate-200 px-3 text-sm font-semibold text-[#112B3C] transition hover:border-[#C79B50] hover:text-[#C79B50] sm:h-10 xl:w-[150px] ${className}`}>
-      <span className="mr-1.5 hidden xl:inline">Language</span>
-      <select value={language} onChange={(event) => setLanguage(event.target.value)} aria-label="Select language" className="w-full min-w-0 cursor-pointer appearance-none truncate bg-transparent pr-4 outline-none">
-        <option value="en">English</option>
-        <option value="hi">हिन्दी</option>
-        <option value="bn">বাংলা</option>
-      </select>
-      <span aria-hidden="true" className="pointer-events-none absolute right-2 text-[10px]">▾</span>
-    </label>
+    <div className={`language-toggle notranslate group relative flex h-10 shrink-0 items-center gap-1 whitespace-nowrap text-[18px] font-normal text-[#112B3C] ${className}`} translate="no">
+      <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.7"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c2.25 2.45 3.35 5.45 3.35 9S14.25 18.55 12 21c-2.25-2.45-3.35-5.45-3.35-9S9.75 5.45 12 3Z" /></svg>
+      <button type="button" className="cursor-pointer bg-transparent px-0 text-inherit outline-none" aria-haspopup="menu">{current}</button>
+      <div className="language-menu invisible absolute left-0 top-full z-50 min-w-[120px] rounded-md border border-slate-200 bg-white p-1 opacity-0 shadow-lg transition group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100" role="menu">
+        {languages.map(([code, label]) => <button key={code} type="button" onClick={() => setLanguage(code)} className="block w-full rounded px-3 py-2 text-left text-sm hover:bg-slate-100" role="menuitem">{label}</button>)}
+      </div>
+    </div>
   );
 }

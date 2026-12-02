@@ -1,0 +1,8 @@
+{% autoescape off %}Hi {{ name }},
+
+The status of your quote request {{ quote_id }} ({{ service }}) is now: {{ status }}.
+
+View your quotes: {{ site_url }}/my-quotes
+
+Questions? Write to {{ support_email }} or call {{ support_phone }}.
+{% endautoescape %}

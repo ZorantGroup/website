@@ -1,9 +1,7 @@
-import { useMemo, useSyncExternalStore } from "react";
-import { getCurrentUser, getSessionEmail, subscribe } from "./auth";
+import { useSyncExternalStore } from "react";
+import { getCurrentUser, subscribe } from "./auth";
 
-// Returns the logged-in user ({ name, email, createdAt }) or null.
-// Re-renders automatically on login/logout (also across browser tabs).
+// Returns the logged-in user (or null). Re-renders on login, logout and profile changes.
 export default function useAuth() {
-  const email = useSyncExternalStore(subscribe, getSessionEmail, () => null);
-  return useMemo(() => (email ? getCurrentUser() : null), [email]);
+  return useSyncExternalStore(subscribe, getCurrentUser, () => null);
 }

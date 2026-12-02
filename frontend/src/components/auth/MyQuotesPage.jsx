@@ -120,7 +120,7 @@ export default function MyQuotesPage() {
           </div>
 
           <p className="mt-6 text-center text-xs text-slate-400">
-            Demo mode: requests are stored only in this browser.
+            We also email you when our team replies or your request status changes.
           </p>
         </div>
       </section>

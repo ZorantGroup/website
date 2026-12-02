@@ -36,6 +36,7 @@ import SignupPage from "./components/auth/SignupPage";
 import MyQuotesPage from "./components/auth/MyQuotesPage";
 import ForgotPasswordPage from "./components/auth/ForgotPasswordPage";
 import ResetPasswordPage from "./components/auth/ResetPasswordPage";
+import VerifyEmailPage from "./components/auth/VerifyEmailPage";
 import ProfilePage from "./components/auth/ProfilePage";
 import ClientOverviewPage from "./components/auth/ClientOverviewPage";
 import HelpSupportPage from "./components/auth/HelpSupportPage";
@@ -54,7 +55,7 @@ function AdminLoading() {
 function App() {
   const path = window.location.pathname;
   // This small path router keeps the site dependency-free and supports direct page refreshes.
-  const isAuthPage = ["/login", "/signup", "/forgot-password", "/reset-password"].includes(path);
+  const isAuthPage = ["/login", "/signup", "/verify-email", "/forgot-password", "/reset-password"].includes(path);
   const isClientPortalPage = ["/client", "/my-quotes", "/profile", "/get-a-quote", "/help-support"].includes(path);
 
   // Admin portal has its own layout (no public header/footer).
@@ -78,6 +79,8 @@ function App() {
     pageContent = <LoginPage />;
   } else if (path === "/signup") {
     pageContent = <SignupPage />;
+  } else if (path === "/verify-email") {
+    pageContent = <VerifyEmailPage />;
   } else if (path === "/forgot-password") {
     pageContent = <ForgotPasswordPage />;
   } else if (path === "/reset-password") {

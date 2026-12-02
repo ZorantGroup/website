@@ -10,7 +10,7 @@ import "./chat.css";
 
 const CONTACT = {
   phone: "+91 9007003794",
-  email: "info@zorantgroup.com",
+  email: "info@zoranttechnology.com",
   address: "32/3/J Gariahat Road, South Kolkata – 700031",
 };
 

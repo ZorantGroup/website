@@ -1,0 +1,12 @@
+.env
+.env.local
+.secret_key
+*.sqlite3
+logs/
+staticfiles/
+.venv/
+__pycache__/
+*.py[cod]
+.coverage
+htmlcov/
+private_uploads/

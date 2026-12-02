@@ -1,0 +1,9 @@
+{% autoescape off %}Hi {{ name }},
+
+Thank you for applying for {{ job_title }} at Zorant Technology. We have received your application and resume.
+
+Our HR team reviews every application. If your profile matches the role, we will contact you with the next steps.
+
+Best wishes,
+Zorant HR team
+{% endautoescape %}

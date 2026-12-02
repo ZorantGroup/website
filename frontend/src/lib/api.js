@@ -9,6 +9,7 @@ const readError = async (response) => {
   const result = new Error(message);
   result.status = response.status;
   result.fields = error?.fields || {};
+  result.code = error?.code || "";
   return result;
 };
 
@@ -42,3 +43,16 @@ export async function refreshCsrf() {
 }
 
 export const getCsrfToken = () => csrfToken;
+
+// multipart/form-data upload (e.g. a resume). The browser sets the boundary header itself.
+export async function upload(path, formData, retried = false) {
+  const headers = { Accept: "application/json" };
+  if (csrfToken) headers["X-CSRFToken"] = csrfToken;
+  const response = await fetch(`${API_BASE}${path}`, { method: "POST", credentials: "same-origin", headers, body: formData });
+  if (response.status === 403 && !retried) {
+    await refreshCsrf();
+    return upload(path, formData, true);
+  }
+  if (!response.ok) throw await readError(response);
+  return response.json();
+}

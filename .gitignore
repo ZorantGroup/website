@@ -31,3 +31,16 @@ dist/
 .venv/
 __pycache__/
 .claude/
+
+# Secrets, local data and build output (never commit)
+.env.*
+!.env.example
+.secret_key
+*.sqlite3
+*.sqlite3-journal
+venv/
+deploy/
+private_uploads/
+.ruff_cache/
+.pytest_cache/
+*.pyc

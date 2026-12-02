@@ -1,0 +1,15 @@
+{% autoescape off %}Hi {{ name }},
+
+There is an update on your application for {{ job_title }}:
+
+{{ message }}
+{% if interview %}
+Interview details
+{% if interview.date %}Date: {{ interview.date }}
+{% endif %}{% if interview.time %}Time: {{ interview.time }}
+{% endif %}{% if interview.place %}Where: {{ interview.place }}
+{% endif %}{% if interview.interviewer %}Interviewer: {{ interview.interviewer }}
+{% endif %}{% endif %}
+Best wishes,
+Zorant HR team
+{% endautoescape %}

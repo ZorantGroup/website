@@ -207,8 +207,8 @@ export default function GetQuotePage() {
                 </span>
                 <h3 className="mt-3 text-2xl font-bold">Thanks, your request is in My Quotes</h3>
                 <p className="mt-3 text-sm leading-7 text-slate-600">
-                  Your email app should also have opened with the details filled in. Press <strong>Send</strong> there so our team receives it.
-                  If nothing opened, email us at <a href={`mailto:${EMAIL}`} className={linkClass}>{EMAIL}</a> or call{" "}
+                  Our team has been notified and a confirmation is on its way to your email.
+                  Questions? Email us at <a href={`mailto:${EMAIL}`} className={linkClass}>{EMAIL}</a> or call{" "}
                   <a href={PHONE_HREF} className={linkClass}>{PHONE}</a>.
                 </p>
                 <div className="mt-6 flex flex-wrap gap-3">

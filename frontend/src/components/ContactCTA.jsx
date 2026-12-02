@@ -16,7 +16,7 @@ export default function ContactCTA() {
           </a>
           <a
             className="zh-outline-button zh-outline-light"
-            href="mailto:info@zorantgroup.com?subject=Project%20Inquiry"
+            href="mailto:info@zoranttechnology.com?subject=Project%20Inquiry"
           >
             Email us <span aria-hidden="true">›</span>
           </a>

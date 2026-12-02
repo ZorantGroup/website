@@ -1,0 +1,9 @@
+{% autoescape off %}New application for {{ job_title }}
+
+Name: {{ name }}
+Email: {{ email }}
+Phone: {{ phone }}
+Address: {{ address }}
+
+Review applicants: {{ site_url }}/admin/careers/{{ job_id }}/applicants
+{% endautoescape %}

@@ -1,16 +1,10 @@
 import { useCallback, useEffect, useState } from "react";
-import { isAdmin, safeNext, signIn } from "../../lib/auth";
+import { isAdmin, safeNext, signIn, verifyUrl } from "../../lib/auth";
 import useAuth from "../../lib/useAuth";
 import AuthLayout from "./AuthLayout";
 import { FormError, PasswordField, QuoteNotice, SubmitButton, TextField } from "./AuthFields";
 
 const params = () => new URLSearchParams(window.location.search);
-
-// Temporary demo accounts for frontend testing until the real backend accounts are ready.
-const DEMO_ACCOUNTS = [
-  { label: "Client demo", email: "demo@zorantgroup.com", password: "Demo@123" },
-  { label: "Admin demo", email: "admin@zorantgroup.com", password: "Admin@123" },
-];
 
 export default function LoginPage() {
   const user = useAuth();
@@ -34,15 +28,12 @@ export default function LoginPage() {
     if (Object.keys(found).length) return;
     setLoading(true);
     try { const account = await signIn({ email, password }); window.location.href = nextFor(account); }
-    catch (error) { setFormError(error.message); setLoading(false); }
+    catch (error) {
+      if (error.code === "email_not_verified") { window.location.href = verifyUrl(email, safeNext(requestedNext, "/my-quotes")); return; }
+      setFormError(error.message); setLoading(false);
+    }
   };
 
-  const fillDemo = (account) => {
-    setEmail(account.email);
-    setPassword(account.password);
-    setErrors({});
-    setFormError("");
-  };
 
   return (
     <AuthLayout eyebrow="Welcome back" title="Log in to your account" subtitle="Access your quote requests and send new ones." footer={<><span>New to Zorant? </span><a href={`/signup${window.location.search}`} className="font-semibold text-[#B58A45] hover:underline">Create a free account →</a></>}>
@@ -56,16 +47,6 @@ export default function LoginPage() {
         </div>
         <SubmitButton loading={loading} loadingText="Logging in…">Log in</SubmitButton>
       </form>
-      <div className="mt-4 rounded-lg border border-dashed border-[#C79B50]/60 bg-[#FAF6EE]/60 px-3 py-3">
-        <p className="text-xs font-bold uppercase tracking-[1.5px] text-[#B58A45]">Demo login</p>
-        <div className="mt-2 flex flex-wrap gap-2">
-          {DEMO_ACCOUNTS.map((account) => (
-            <button key={account.email} type="button" onClick={() => fillDemo(account)} className="rounded-full border border-[#C79B50] px-3 py-1 text-xs font-bold text-[#112B3C] transition hover:bg-[#C79B50] hover:text-white">
-              {account.label}
-            </button>
-          ))}
-        </div>
-      </div>
     </AuthLayout>
   );
 }
